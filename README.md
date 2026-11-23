@@ -16,7 +16,7 @@ Telegram ──webhook──▶ /telegram/webhook ──▶ reply pipeline ─�
 ```
 
 - **Webhook, not polling.** Telegram posts each message to `/telegram/webhook`, checked with a secret header derived from the bot token. The server answers 200 at once and replies in the background, and drops Telegram's retries by `update_id`.
-- **Free plan friendly.** When the service has been asleep, the first message wakes it; state and history load from Supabase before the first reply. Messages older than 10 minutes when they arrive are saved but not answered out of the blue.
+- **Stays awake on the free plan.** The server pings its own `/healthz` every 4 minutes (`KEEPALIVE_MS`, `0` turns it off), so Render never puts it to sleep and replies stay instant. If it ever does sleep (a restart), the first message wakes it, and state and history load from Supabase before the first reply. Messages older than 10 minutes when they arrive are saved but not answered out of the blue.
 - **Private chats only.** Groups and channels are ignored.
 - **Voice notes** are transcribed with the DevAI gateway (`STT_MODEL`, default `ASR`) and answered like text.
 - **Location** questions get a real map pin for Building 31.

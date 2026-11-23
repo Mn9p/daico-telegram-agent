@@ -1,6 +1,6 @@
 # Render blueprint for the DAICO Telegram assistant (free plan, webhook mode).
-# The free plan sleeps after ~15 idle minutes; a Telegram message wakes it, so the first
-# reply after a pause takes about 30-60 seconds. State and chat history live in Supabase.
+# The free plan sleeps after ~15 idle minutes; the server pings itself every 4 minutes to
+# stay awake (KEEPALIVE_MS). State and chat history live in Supabase.
 services:
   - type: web
     name: daico-telegram-agent
@@ -39,3 +39,6 @@ services:
         generateValue: true
       - key: STORE_PREFIX
         value: daicotg
+      # Keep-awake self-ping every 4 minutes; 0 lets the service sleep.
+      - key: KEEPALIVE_MS
+        value: "240000"

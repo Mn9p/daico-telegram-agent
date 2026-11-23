@@ -1536,16 +1536,22 @@ app.post('/api/dash/ai/chat', async (req, res) => {
   }
 });
 
-// Off by default: on Render's free plan the service is meant to sleep when idle, and a
-// Telegram message wakes it. Set KEEPALIVE_MS (e.g. 240000) on a paid plan if wanted.
-const KEEPALIVE_MS = Number(process.env.KEEPALIVE_MS ?? 0);
+// ---- Keep awake ----
+// Render's free plan puts a web service to sleep after 15 minutes without inbound traffic,
+// and the first Telegram message after that waits 30-60 seconds for it to wake. So the
+// server requests its own public /healthz every 4 minutes, through Render's front door so
+// it counts as traffic, with one retry 30 s after a failure. Successes are logged once an
+// hour, failures every time, and /healthz shows the counts. KEEPALIVE_MS=0 turns it off.
+// Note: one always-awake free service uses about 720 of the 750 free hours Render gives a
+// workspace each month, so keep only one free service awake.
+const KEEPALIVE_MS = Number(process.env.KEEPALIVE_MS ?? 4 * 60 * 1000);
 
 function startKeepAlive() {
   if (!Number.isFinite(KEEPALIVE_MS) || KEEPALIVE_MS <= 0) {
     console.error('[keepalive] disabled.');
     return;
   }
-  const base = (process.env.RENDER_EXTERNAL_URL || `http://127.0.0.1:${HTTP_PORT}`).replace(/\/+$/, '');
+  const base = (process.env.RENDER_EXTERNAL_URL || PUBLIC_URL || `http://127.0.0.1:${HTTP_PORT}`).replace(/\/+$/, '');
   const url = `${base}/healthz`;
   let lastSummary = 0;
   const tick = async (retry = true) => {
