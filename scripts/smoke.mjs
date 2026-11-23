@@ -13,7 +13,7 @@ const fake = http.createServer((req, res) => {
   req.on('end', () => {
     const method = req.url.split('/').pop();
     calls.push({ method, body: body ? JSON.parse(body) : {} });
-    const result = method === 'getMe' ? { id: 1, is_bot: true, username: 'DAICOTelegeramBot', first_name: 'DAICO' }
+    const result = method === 'getMe' ? { id: 1, is_bot: true, username: 'DAICOTelegramBot', first_name: 'DAICO' }
       : method === 'getWebhookInfo' ? { url: '' }
       : method === 'sendMessage' || method === 'sendLocation' ? { message_id: 100 + calls.length }
       : true;
@@ -37,7 +37,7 @@ try {
   for (let i = 0; i < 400; i++) { await sleep(250); try { if ((await get('/healthz')).ok) break; } catch {} }
   await sleep(800);
   const h = await (await get('/healthz')).json();
-  check('healthz says telegram open', h.telegram?.state === 'open' && h.telegram?.bot === 'DAICOTelegeramBot');
+  check('healthz says telegram open', h.telegram?.state === 'open' && h.telegram?.bot === 'DAICOTelegramBot');
   check('webhook registered with a secret', calls.some((c) => c.method === 'setWebhook' && c.body.url === 'https://daico.example/telegram/webhook' && c.body.secret_token));
   const secret = webhookSecretFrom('123:TEST', createHash);
   const hook = (body, s = secret) => fetch('http://127.0.0.1:7632/telegram/webhook', { method: 'POST', headers: { 'content-type': 'application/json', 'x-telegram-bot-api-secret-token': s }, body: JSON.stringify(body) });
@@ -55,14 +55,14 @@ try {
   check('group message ignored', !sends.some((c) => c.body.chat_id === -5));
   const ov = await (await get('/api/dash/overview?range=24h', { 'x-api-token': 'tok' })).json();
   check('dashboard lists the chat with the student name', ov.chats?.some((c) => c.jid === 'tg:777' && c.name === 'Noura'));
-  check('dashboard reports telegram status', ov.bot?.connection === 'open' && ov.bot?.self === '@DAICOTelegeramBot');
+  check('dashboard reports telegram status', ov.bot?.connection === 'open' && ov.bot?.self === '@DAICOTelegramBot');
   const chat = await (await get('/api/dash/chat?jid=tg:777', { 'x-api-token': 'tok' })).json();
   check('chat transcript has both sides', chat.turns?.some((t) => t.r === 'user') && chat.turns?.some((t) => t.r !== 'user'));
   const send = await fetch('http://127.0.0.1:7632/api/dash/send', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-token': 'tok' }, body: JSON.stringify({ jid: 'tg:777', text: 'هلا، معك فريق دايكو' }) });
   check('staff reply from the dashboard goes out', send.ok && calls.filter((c) => c.method === 'sendMessage').length === 2);
   check('dashboard API needs the token', (await get('/api/dash/overview')).status === 401);
   const site = await (await get('/')).text();
-  check('site links to the bot', site.includes('https://t.me/DAICOTelegeramBot') && !site.includes('{{TG_LINK}}'));
+  check('site links to the bot', site.includes('https://t.me/DAICOTelegramBot') && !site.includes('{{TG_LINK}}'));
   check('dashboard page served', (await get('/dashboard')).ok);
   check('brand image served', (await get('/brand/daico_mark.png')).ok);
 } catch (e) {

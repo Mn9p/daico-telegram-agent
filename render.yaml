@@ -19,7 +19,7 @@ services:
         sync: false
       # Shown on the website if Telegram cannot be reached at startup.
       - key: TELEGRAM_BOT_USERNAME
-        value: DAICOTelegeramBot
+        value: DAICOTelegramBot
       # The same DevAI model gateway as the Zaizoom assistant.
       - key: LLM_APIKEY
         sync: false

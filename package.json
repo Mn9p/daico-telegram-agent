@@ -11,7 +11,7 @@
     "test:live": "node tests/conversation-set.mjs --live"
   },
   "engines": {
-    "node": ">=20"
+    "node": "22.x"
   },
   "license": "MIT",
   "dependencies": {

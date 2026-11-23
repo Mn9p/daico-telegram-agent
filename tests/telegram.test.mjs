@@ -34,7 +34,7 @@ test('a Telegram update becomes the entry shape the reply pipeline uses', () => 
   assert.equal(start.command, 'start');
   assert.equal(commandText(start), 'السلام عليكم');
   assert.equal(commandText({ ...start, langCode: 'en' }), 'hi');
-  assert.equal(entryFromUpdate(upd({ text: '/start@DAICOTelegeramBot' })).command, 'start');
+  assert.equal(entryFromUpdate(upd({ text: '/start@DAICOTelegramBot' })).command, 'start');
 
   const voice = entryFromUpdate(upd({ voice: { file_id: 'F1', duration: 3 } }));
   assert.equal(voice.kind, 'audio');
@@ -72,7 +72,7 @@ test('telegram client: HTML first, plain text if Telegram rejects the markup, wa
       limited = false;
       return { ok: false, status: 429, json: async () => ({ ok: false, description: 'Too Many Requests', parameters: { retry_after: 0.01 } }) };
     }
-    return { ok: true, status: 200, json: async () => ({ ok: true, result: { message_id: 9, username: 'DAICOTelegeramBot' } }) };
+    return { ok: true, status: 200, json: async () => ({ ok: true, result: { message_id: 9, username: 'DAICOTelegramBot' } }) };
   };
   const tg = telegramClient({ token: 'T', fetchImpl, log: () => {} });
   const sent = await tg.sendText(42, 'هلا *والله*');
@@ -82,7 +82,7 @@ test('telegram client: HTML first, plain text if Telegram rejects the markup, wa
   assert.equal(calls[1].body.parse_mode, undefined);
   assert.equal(calls[1].body.text, 'هلا والله');
   const me = await tg.getMe();
-  assert.equal(me.username, 'DAICOTelegeramBot');
+  assert.equal(me.username, 'DAICOTelegramBot');
   assert.equal(telegramClient({ token: '' }), null);
 });
 
