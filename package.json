@@ -1,0 +1,20 @@
+{
+  "name": "daico-telegram-agent",
+  "version": "1.0.0",
+  "description": "DAICO's Telegram assistant (King Saud University, with SDAIA): answers students on Telegram with the DevAI model, plus a staff dashboard and the DAICO website.",
+  "type": "module",
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test tests/logic.test.mjs tests/auth.test.mjs tests/telegram.test.mjs",
+    "test:set": "node tests/conversation-set.mjs",
+    "test:live": "node tests/conversation-set.mjs --live"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

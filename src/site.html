@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050C15">
+<title>DAICO · Data and AI Center of Excellence</title>
+<meta name="description" content="DAICO, the Center of Excellence in Data and AI at King Saud University, with SDAIA. Free programs, SDAIA Academy certificates, and an AI assistant on Telegram that answers in seconds.">
+<meta property="og:title" content="DAICO · Data and AI Center of Excellence">
+<meta property="og:description" content="Free data and AI programs at King Saud University with SDAIA, and an assistant on Telegram that answers in seconds.">
+<meta property="og:image" content="/brand/daico_lockup_white.png">
+<link rel="icon" href="/brand/daico_mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050C15;
+    --bg-2: #08131F;
+    --navy: #0B2239;
+    --navy-2: #14304D;
+    --orange: #E8792B;
+    --orange-hi: #F59A55;
+    --teal: #2FA7C7;
+    --teal-hi: #6FD0EA;
+    --green: #8BC34A;
+    --violet: #8170E6;
+    --ink: #EEF2F7;
+    --ink-2: #B7C3D1;
+    --muted: #7D8DA1;
+    --line: rgba(255, 255, 255, .08);
+    --line-2: rgba(255, 255, 255, .14);
+    --card: rgba(255, 255, 255, .035);
+    --ease: cubic-bezier(.2, .8, .2, 1);
+    --font: "Noto Sans", "Noto Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --wrap: 1200px;
+    --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  html[lang="ar"] body { line-height: 1.75; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: rgba(232, 121, 43, .35); }
+  .wrap { width: min(var(--wrap), 100% - 2 * var(--gutter)); margin-inline: auto; }
+  .num { font-variant-numeric: tabular-nums; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* grain + ambient light */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(60vw 50vw at 80% -10%, rgba(232,121,43,.10), transparent 60%),
+      radial-gradient(60vw 50vw at 0% 30%, rgba(47,167,199,.08), transparent 60%),
+      linear-gradient(180deg, #050C15, #060F1B 40%, #050C15);
+  }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap;
+    padding: 12px 22px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255,255,255,.04);
+    font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer;
+    transition: transform .3s var(--ease), background .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  .btn:hover { transform: translateY(-2px); background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.25); }
+  .btn.light { background: #fff; color: #07111C; border-color: #fff; }
+  .btn.light:hover { box-shadow: 0 12px 40px -12px rgba(255,255,255,.5); background: #fff; }
+  .btn.orange { background: var(--orange); border-color: var(--orange); color: #1A0D03; }
+  .btn.orange:hover { background: var(--orange-hi); box-shadow: 0 14px 40px -14px rgba(232,121,43,.9); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  html[dir="rtl"] .btn .arrow { transform: scaleX(-1); }
+
+  /* ---------- nav ---------- */
+  .nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background .4s var(--ease), border-color .4s var(--ease), backdrop-filter .4s;
+    border-bottom: 1px solid transparent;
+  }
+  .nav.scrolled { background: rgba(5, 12, 21, .72); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border-color: var(--line); }
+  .nav .wrap { display: flex; align-items: center; gap: 28px; height: 72px; }
+  .nav .logo img { height: 30px; width: auto; }
+  .nav .links { display: flex; gap: 26px; margin-inline-start: auto; }
+  .nav .links a { text-decoration: none; color: var(--ink-2); font-size: 14.5px; font-weight: 500; transition: color .2s; position: relative; }
+  .nav .links a:hover { color: #fff; }
+  .nav .links a::after { content: ""; position: absolute; inset-inline: 0; bottom: -6px; height: 1px; background: var(--orange); transform: scaleX(0); transition: transform .3s var(--ease); }
+  .nav .links a:hover::after { transform: scaleX(1); }
+  .nav .actions { display: flex; align-items: center; gap: 10px; }
+  .lang { background: none; border: 1px solid var(--line-2); border-radius: 999px; padding: 8px 14px; cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+  .lang:hover { color: #fff; border-color: rgba(255,255,255,.3); }
+  .nav .btn { padding: 10px 18px; font-size: 14px; }
+  .burger { display: none; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line-2); background: none; cursor: pointer; place-items: center; }
+  .burger span { display: block; width: 16px; height: 1.5px; background: #fff; position: relative; transition: transform .3s var(--ease); }
+  .burger span::before, .burger span::after { content: ""; position: absolute; inset-inline: 0; height: 1.5px; background: #fff; transition: transform .3s var(--ease), top .3s; }
+  .burger span::before { top: -5px; } .burger span::after { top: 5px; }
+  .nav.open .burger span { background: transparent; }
+  .nav.open .burger span::before { top: 0; transform: rotate(45deg); }
+  .nav.open .burger span::after { top: 0; transform: rotate(-45deg); }
+  .sheet { display: none; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; padding-top: 150px; text-align: center; overflow: hidden; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 8px; border-radius: 999px;
+    border: 1px solid var(--line-2); background: rgba(255,255,255,.04); font-size: 13px; color: var(--ink-2);
+  }
+  html[dir="rtl"] .eyebrow { padding: 7px 8px 7px 14px; }
+  .eyebrow b { background: linear-gradient(90deg, var(--orange), var(--orange-hi)); color: #1A0D03; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; }
+  .hero h1 {
+    margin: 26px auto 0; max-width: 16ch; font-weight: 600; letter-spacing: -.035em; line-height: 1.04;
+    font-size: clamp(42px, 7.4vw, 96px);
+  }
+  html[lang="ar"] .hero h1 { letter-spacing: 0; line-height: 1.25; max-width: 18ch; font-size: clamp(38px, 6.6vw, 84px); }
+  .hero h1 .w { display: inline-block; opacity: 0; transform: translateY(.45em); filter: blur(10px); animation: word .9s var(--ease) forwards; }
+  .hero h1 .grad { background: linear-gradient(100deg, #fff 10%, var(--orange-hi) 45%, var(--teal-hi) 80%); -webkit-background-clip: text; background-clip: text; color: transparent; background-size: 200% 100%; animation: word .9s var(--ease) forwards, sheen 6s linear 1.2s infinite; }
+  @keyframes word { to { opacity: 1; transform: none; filter: none; } }
+  @keyframes sheen { to { background-position: -200% 0; } }
+  .hero .lede { margin: 22px auto 0; max-width: 58ch; color: var(--ink-2); font-size: clamp(16px, 1.6vw, 19px); }
+  .hero .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+  .rise { opacity: 0; transform: translateY(18px); animation: rise .9s var(--ease) forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  .stage { position: relative; margin-top: 70px; height: clamp(520px, 62vw, 760px); perspective: 1400px; }
+  .halo { position: absolute; left: 50%; top: 44%; width: min(1100px, 140vw); aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; }
+  .halo::before { content: ""; position: absolute; inset: 18%; border-radius: 50%; background: radial-gradient(circle, rgba(232,121,43,.36), rgba(232,121,43,.08) 40%, transparent 68%); filter: blur(20px); animation: breathe 7s ease-in-out infinite; }
+  .halo::after { content: ""; position: absolute; inset: 28%; border-radius: 50%; background: radial-gradient(circle at 40% 40%, rgba(47,167,199,.30), transparent 60%); filter: blur(30px); animation: breathe 9s ease-in-out infinite reverse; }
+  @keyframes breathe { 50% { transform: scale(1.08); opacity: .8; } }
+  .rings { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: min(980px, 130vw); aspect-ratio: 1; pointer-events: none; }
+  .rings i { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.06); }
+  .rings i:nth-child(2) { inset: 12%; border-color: rgba(255,255,255,.05); }
+  .rings i:nth-child(3) { inset: 24%; border-color: rgba(232,121,43,.12); border-style: dashed; animation: spin 80s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .phone {
+    position: relative; margin: 0 auto; width: clamp(270px, 30vw, 360px); aspect-ratio: 9 / 19.2; border-radius: 52px;
+    background: linear-gradient(145deg, #2A3341, #0D131B 40%, #1D2531); padding: 11px;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset, 0 60px 120px -40px rgba(0,0,0,.9), 0 0 80px -20px rgba(232,121,43,.35);
+    transform-style: preserve-3d; will-change: transform;
+  }
+  .phone::before { content: ""; position: absolute; top: 22px; left: 50%; transform: translateX(-50%); width: 96px; height: 28px; border-radius: 20px; background: #000; z-index: 3; }
+  .screen { position: relative; height: 100%; border-radius: 42px; overflow: hidden; background: #0B141A; display: flex; flex-direction: column; }
+  .wa-head { display: flex; align-items: center; gap: 10px; padding: 56px 16px 12px; background: #1F2C34; direction: ltr; }
+  .wa-head img { width: 34px; height: 34px; border-radius: 50%; background: var(--navy); padding: 6px; object-fit: contain; }
+  .wa-head .t { font-weight: 600; font-size: 14px; line-height: 1.2; text-align: start; }
+  .wa-head .s { font-size: 11.5px; color: #8696A0; }
+  .wa-head .s.typing { color: #25D366; }
+  .wa-body {
+    flex: 1; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; justify-content: flex-end;
+    background: radial-gradient(circle at 20% 10%, rgba(255,255,255,.03), transparent 40%), #0B141A;
+    direction: rtl; font-family: "Noto Sans Arabic", var(--font);
+  }
+  .b { max-width: 84%; padding: 7px 10px 6px; border-radius: 10px; font-size: 12.8px; line-height: 1.6; white-space: pre-line; text-align: start; animation: pop .45s var(--ease) both; }
+  .b.u { align-self: flex-start; background: #005C4B; border-start-start-radius: 2px; }
+  .b.a { align-self: flex-end; background: #1F2C34; border-start-end-radius: 2px; }
+  .b .m { display: block; text-align: end; font-size: 10px; color: rgba(255,255,255,.5); margin-top: 2px; direction: ltr; }
+  .b.loc { padding: 4px; width: 78%; }
+  .b.loc .map { height: 86px; border-radius: 8px; position: relative; overflow: hidden; background:
+      linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 18px 18px,
+      linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 18px 18px,
+      linear-gradient(135deg, #1B3A4B, #23465A); }
+  .b.loc .map::before { content: ""; position: absolute; left: 0; right: 0; top: 46%; height: 9px; background: rgba(255,255,255,.12); transform: rotate(-12deg); }
+  .b.loc .pin { position: absolute; left: 50%; top: 44%; width: 16px; height: 16px; border-radius: 50% 50% 50% 0; background: #F15C4F; transform: translate(-50%, -50%) rotate(-45deg); box-shadow: 0 0 0 6px rgba(241,92,79,.25); }
+  .b.loc .cap { padding: 6px 6px 2px; font-size: 12px; }
+  .dots { align-self: flex-end; background: #1F2C34; border-radius: 10px; padding: 10px 12px; display: flex; gap: 4px; animation: pop .3s var(--ease) both; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: #8696A0; animation: blink 1.2s infinite; }
+  .dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
+  @keyframes blink { 0%, 60%, 100% { opacity: .3; transform: none; } 30% { opacity: 1; transform: translateY(-2px); } }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+  .wa-input { display: flex; gap: 8px; align-items: center; padding: 10px 10px 18px; background: #0B141A; direction: ltr; }
+  .wa-input span { flex: 1; height: 36px; border-radius: 18px; background: #1F2C34; color: #8696A0; font-size: 12.5px; display: flex; align-items: center; padding: 0 14px; }
+  .wa-input i { width: 36px; height: 36px; border-radius: 50%; background: #00A884; display: grid; place-items: center; }
+  .wa-input i svg { width: 16px; height: 16px; }
+
+  .float-chip {
+    position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 16px;
+    background: rgba(13, 24, 38, .7); border: 1px solid var(--line-2); backdrop-filter: blur(14px); font-size: 13px; color: var(--ink-2);
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,.8); animation: bob 6s ease-in-out infinite;
+  }
+  .float-chip b { color: #fff; font-weight: 600; display: block; font-size: 14px; }
+  .float-chip .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none; }
+  .float-chip.c1 { left: max(2%, calc(50% - 470px)); top: 22%; }
+  .float-chip.c2 { right: max(2%, calc(50% - 470px)); top: 40%; animation-delay: -2s; }
+  .float-chip.c3 { left: max(4%, calc(50% - 400px)); top: 66%; animation-delay: -4s; }
+  @keyframes bob { 50% { transform: translateY(-12px); } }
+
+  /* ---------- partners ---------- */
+  .partners { padding: 40px 0 10px; }
+  .partners p { text-align: center; color: var(--muted); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 22px; }
+  html[lang="ar"] .partners p { letter-spacing: 0; }
+  .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .track { display: flex; gap: 56px; width: max-content; animation: slide 40s linear infinite; direction: ltr; }
+  .track span { display: inline-flex; align-items: center; gap: 12px; color: var(--ink-2); font-size: 18px; font-weight: 600; white-space: nowrap; opacity: .75; }
+  .track span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
+  .track img { height: 26px; width: auto; opacity: .8; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* ---------- sections ---------- */
+  section.block { padding: clamp(80px, 11vw, 140px) 0; position: relative; }
+  .kicker { display: inline-flex; align-items: center; gap: 8px; color: var(--orange-hi); font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  html[lang="ar"] .kicker { letter-spacing: 0; }
+  .kicker::before { content: ""; width: 18px; height: 1px; background: currentColor; }
+  h2.title { margin: 14px 0 0; font-size: clamp(32px, 4.6vw, 60px); font-weight: 600; letter-spacing: -.03em; line-height: 1.08; max-width: 18ch; }
+  html[lang="ar"] h2.title { letter-spacing: 0; line-height: 1.3; }
+  .center { text-align: center; }
+  .center h2.title { margin-inline: auto; }
+  .sub { color: var(--ink-2); max-width: 60ch; margin: 16px 0 0; font-size: 17px; }
+  .center .sub { margin-inline: auto; }
+
+  [data-reveal] { opacity: 0; transform: translateY(34px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0s); }
+  [data-reveal].in { opacity: 1; transform: none; }
+
+  /* ---------- bento ---------- */
+  .bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 56px; }
+  .tile {
+    position: relative; overflow: hidden; border-radius: 26px; padding: 26px; min-height: 340px; display: flex; flex-direction: column;
+    background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015)); border: 1px solid var(--line);
+    isolation: isolate;
+  }
+  .tile::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .4s; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(232,121,43,.16), transparent 50%); }
+  .tile:hover::before { opacity: 1; }
+  .tile h3 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+  .tile p { margin: 8px 0 0; color: var(--ink-2); font-size: 14.5px; max-width: 40ch; }
+  .tile .vis { margin-top: auto; padding-top: 24px; }
+  .tile.wide { grid-column: span 2; }
+
+  .mini-chat { display: grid; gap: 10px; }
+  .mini-chat .row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255,255,255,.03); transition: transform .4s var(--ease); }
+  .mini-chat .row.on { border-color: rgba(232,121,43,.55); background: linear-gradient(90deg, rgba(232,121,43,.18), rgba(129,112,230,.12)); box-shadow: 0 0 40px -12px rgba(232,121,43,.6); }
+  .mini-chat .row:not(.on) { opacity: .55; transform: scale(.97); }
+  .mini-chat .av { width: 34px; height: 34px; border-radius: 50%; flex: none; display: grid; place-items: center; font-weight: 700; font-size: 13px; background: linear-gradient(135deg, var(--navy-2), #285A82); }
+  .mini-chat .av.ai { background: conic-gradient(from 0deg, var(--teal), var(--orange), var(--violet), var(--teal)); }
+  .mini-chat .tx { min-width: 0; }
+  .mini-chat .tx b { display: block; font-size: 14px; }
+  .mini-chat .tx span { display: block; color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .wave { display: flex; align-items: center; gap: 4px; height: 110px; justify-content: center; }
+  .wave i { width: 5px; border-radius: 3px; background: linear-gradient(180deg, var(--teal-hi), var(--orange)); animation: wv 1.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.09s); height: 20%; }
+  @keyframes wv { 50% { height: var(--h, 80%); } }
+  .transcript { margin-top: 14px; text-align: center; color: var(--ink-2); font-size: 14px; font-family: "Noto Sans Arabic", var(--font); }
+  .transcript b { color: #fff; font-weight: 500; }
+
+  .map { position: relative; height: 200px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background:
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 26px 26px,
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 26px 26px,
+      radial-gradient(circle at 60% 50%, rgba(47,167,199,.25), transparent 60%), #0A1A2A; }
+  .map .road { position: absolute; height: 12px; background: rgba(255,255,255,.08); left: -10%; right: -10%; }
+  .map .road.r1 { top: 30%; transform: rotate(-8deg); } .map .road.r2 { top: 68%; transform: rotate(5deg); }
+  .map .bld { position: absolute; left: 55%; top: 40%; width: 64px; height: 44px; border-radius: 8px; background: rgba(232,121,43,.22); border: 1px solid rgba(232,121,43,.6); display: grid; place-items: center; font-weight: 700; font-size: 13px; color: #fff; }
+  .map .pinx { position: absolute; left: calc(55% + 32px); top: calc(40% - 6px); transform: translate(-50%, -100%); }
+  .map .pinx span { display: block; width: 22px; height: 22px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--orange); box-shadow: 0 6px 16px rgba(232,121,43,.6); }
+  .map .pinx::after { content: ""; position: absolute; left: 50%; bottom: -12px; width: 40px; height: 40px; border-radius: 50%; transform: translate(-50%, 50%); border: 2px solid var(--orange); animation: ping 2s ease-out infinite; }
+  @keyframes ping { from { opacity: .9; transform: translate(-50%, 50%) scale(.2); } to { opacity: 0; transform: translate(-50%, 50%) scale(1.6); } }
+
+  .orbit { position: relative; height: 230px; display: grid; place-items: center; }
+  .orbit .core { width: 92px; height: 92px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--orange-hi) 25%, var(--orange) 50%, #6E2C08 100%); box-shadow: 0 0 60px rgba(232,121,43,.6), 0 0 140px rgba(232,121,43,.25); animation: breathe 4s ease-in-out infinite; }
+  .orbit .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(255,255,255,.1); animation: spin 26s linear infinite; }
+  .orbit .ring.r1 { width: 190px; height: 190px; }
+  .orbit .ring.r2 { width: 300px; height: 300px; animation-duration: 40s; animation-direction: reverse; border-style: dashed; }
+  .orbit .ring b { position: absolute; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; border: 2px solid var(--bg); background: linear-gradient(135deg, var(--navy-2), #2B6085); }
+  .orbit .ring b.s { background: linear-gradient(135deg, #7A3A12, var(--orange)); }
+  .orbit .ring.r1 b:nth-child(1) { top: -20px; left: calc(50% - 20px); }
+  .orbit .ring.r1 b:nth-child(2) { bottom: -20px; left: calc(50% - 20px); }
+  .orbit .ring.r2 b:nth-child(1) { top: calc(50% - 20px); left: -20px; }
+  .orbit .ring.r2 b:nth-child(2) { top: calc(50% - 20px); right: -20px; }
+  .orbit .ring.r2 b:nth-child(3) { top: 8%; right: 14%; }
+  .handoff-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+  .handoff-steps div { padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.03); font-size: 13px; color: var(--ink-2); }
+  .handoff-steps b { display: block; color: #fff; font-size: 14px; margin-bottom: 2px; }
+  .tile.split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
+  .langs { display: flex; flex-direction: column; gap: 10px; }
+  .langs .b2 { align-self: flex-start; padding: 10px 14px; border-radius: 16px; background: rgba(255,255,255,.05); border: 1px solid var(--line); font-size: 14px; }
+  .langs .b2.r { align-self: flex-end; background: linear-gradient(135deg, rgba(47,167,199,.25), rgba(47,167,199,.1)); border-color: rgba(47,167,199,.35); }
+  .langs .ar { font-family: "Noto Sans Arabic", var(--font); direction: rtl; }
+
+  /* ---------- sticky story ---------- */
+  .story { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 30px; }
+  .steps { padding: 18vh 0; }
+  .step { min-height: 62vh; display: flex; align-items: center; gap: 18px; opacity: .22; transition: opacity .6s var(--ease); }
+  .step.on { opacity: 1; }
+  .step .ic { width: 46px; height: 46px; border-radius: 50%; flex: none; display: grid; place-items: center; border: 1px solid var(--line-2); background: rgba(255,255,255,.04); }
+  .step.on .ic { border-color: rgba(232,121,43,.6); box-shadow: 0 0 30px -6px rgba(232,121,43,.8); }
+  .step .ic svg { width: 20px; height: 20px; }
+  .step h3 { margin: 0; font-size: clamp(26px, 3.2vw, 42px); font-weight: 600; letter-spacing: -.025em; line-height: 1.15; }
+  html[lang="ar"] .step h3 { letter-spacing: 0; line-height: 1.35; }
+  .step p { margin: 12px 0 0; color: var(--ink-2); max-width: 42ch; }
+  .sticky { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; padding-top: 72px; }
+  .sticky .phone { width: clamp(250px, 24vw, 330px); }
+  .phone.dark .screen { background: radial-gradient(circle at 50% 40%, #1B1020, #07090E 70%); align-items: center; justify-content: center; }
+  .phone.dark canvas { width: 100%; height: 62%; display: block; }
+  .phone.dark .caption { position: absolute; left: 22px; right: 22px; bottom: 90px; text-align: center; font-size: 17px; font-weight: 600; line-height: 1.45; min-height: 3em; transition: opacity .4s; }
+  .phone.dark .caption span { color: rgba(255,255,255,.45); font-weight: 500; }
+  .phone.dark .close { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); display: grid; place-items: center; color: #fff; }
+  .phone.dark .status { position: absolute; top: 60px; left: 0; right: 0; text-align: center; font-size: 12px; color: rgba(255,255,255,.55); letter-spacing: .08em; }
+  .phone.dark .status i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #F15C4F; margin-inline-end: 6px; vertical-align: 1px; animation: blink 1.4s infinite; }
+
+  /* ---------- programs ---------- */
+  .programs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 56px; }
+  .prog {
+    position: relative; padding: 26px; border-radius: 24px; border: 1px solid var(--line); background: rgba(255,255,255,.025);
+    transition: transform .5s var(--ease), border-color .4s, background .4s; overflow: hidden;
+  }
+  .prog:hover { transform: translateY(-6px); border-color: rgba(232,121,43,.4); background: rgba(255,255,255,.045); }
+  .prog::after { content: ""; position: absolute; width: 180px; height: 180px; border-radius: 50%; inset-inline-end: -60px; top: -60px; background: radial-gradient(circle, var(--glow, rgba(232,121,43,.25)), transparent 70%); transition: transform .6s var(--ease); }
+  .prog:hover::after { transform: scale(1.4); }
+  .prog .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-2); }
+  .prog h3 { margin: 18px 0 8px; font-size: 21px; font-weight: 600; letter-spacing: -.01em; }
+  .prog p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+  .prog.feature { grid-column: span 2; background: linear-gradient(135deg, rgba(232,121,43,.14), rgba(11,34,57,.4) 60%); border-color: rgba(232,121,43,.3); }
+  .prog.feature h3 { font-size: 28px; }
+  .tracks { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .tracks span { padding: 8px 14px; border-radius: 12px; background: rgba(255,255,255,.06); font-size: 14px; }
+
+  /* ---------- numbers ---------- */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 28px; overflow: hidden; margin-top: 56px; background: rgba(255,255,255,.02); }
+  .stat { padding: 34px 26px; border-inline-end: 1px solid var(--line); }
+  .stat:last-child { border-inline-end: 0; }
+  .stat .n { font-size: clamp(40px, 5vw, 64px); font-weight: 600; letter-spacing: -.04em; line-height: 1; background: linear-gradient(180deg, #fff, #9FB2C6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat .l { margin-top: 10px; color: var(--ink-2); font-size: 14.5px; }
+  .fine { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+
+  /* ---------- CTA ---------- */
+  .cta-band {
+    position: relative; overflow: hidden; border-radius: 36px; padding: clamp(40px, 7vw, 90px); display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 30px;
+    background: radial-gradient(80% 120% at 100% 50%, rgba(232,121,43,.28), transparent 60%), radial-gradient(60% 100% at 0% 100%, rgba(47,167,199,.2), transparent 60%), linear-gradient(135deg, #0B2239, #071422);
+    border: 1px solid var(--line-2);
+  }
+  .cta-band h2 { margin: 0; font-size: clamp(32px, 4.6vw, 58px); font-weight: 600; letter-spacing: -.03em; line-height: 1.08; }
+  html[lang="ar"] .cta-band h2 { letter-spacing: 0; line-height: 1.3; }
+  .cta-band p { color: var(--ink-2); margin: 16px 0 28px; max-width: 46ch; }
+  .cta-band .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .gem { position: relative; height: 320px; display: grid; place-items: center; }
+  .gem .g { position: absolute; width: 190px; height: 190px; border-radius: 48px; transform: rotate(45deg); background: linear-gradient(135deg, rgba(255,255,255,.9), rgba(245,154,85,.85) 30%, rgba(232,121,43,.8) 55%, rgba(129,112,230,.75) 80%, rgba(47,167,199,.8)); filter: saturate(1.2); box-shadow: inset 0 0 40px rgba(255,255,255,.4), 0 40px 100px -20px rgba(232,121,43,.6); animation: gem 10s ease-in-out infinite; }
+  .gem .g2 { width: 130px; height: 130px; border-radius: 36px; background: rgba(255,255,255,.08); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.35); transform: translate(70px, 60px) rotate(20deg); animation: gem2 8s ease-in-out infinite; }
+  .gem img { position: relative; width: 70px; height: auto; filter: drop-shadow(0 6px 20px rgba(0,0,0,.4)); animation: bob 6s ease-in-out infinite; }
+  @keyframes gem { 50% { transform: rotate(60deg) scale(1.06); border-radius: 70px; } }
+  @keyframes gem2 { 50% { transform: translate(60px, 40px) rotate(-6deg); } }
+
+  /* ---------- visit ---------- */
+  .visit { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 56px; }
+  .vcard { padding: 28px; border-radius: 24px; border: 1px solid var(--line); background: rgba(255,255,255,.025); }
+  .vcard h3 { margin: 0 0 14px; font-size: 20px; font-weight: 600; }
+  .vcard dl { display: grid; grid-template-columns: auto 1fr; gap: 12px 18px; margin: 0; font-size: 15px; }
+  .vcard dt { color: var(--muted); }
+  .vcard dd { margin: 0; }
+  .vlinks { display: grid; gap: 10px; }
+  .vlinks a { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line); text-decoration: none; transition: background .3s, border-color .3s, transform .3s var(--ease); }
+  .vlinks a:hover { background: rgba(255,255,255,.05); border-color: rgba(232,121,43,.4); transform: translateX(4px); }
+  html[dir="rtl"] .vlinks a:hover { transform: translateX(-4px); }
+  .vlinks .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(232,121,43,.14); color: var(--orange-hi); flex: none; }
+  .vlinks .ic svg { width: 20px; height: 20px; }
+  .vlinks b { display: block; font-weight: 600; }
+  .vlinks span { color: var(--muted); font-size: 13.5px; }
+
+  /* ---------- FAQ ---------- */
+  .faq { max-width: 860px; margin: 56px auto 0; display: grid; gap: 12px; }
+  .faq details { border: 1px solid var(--line); border-radius: 20px; background: rgba(255,255,255,.025); transition: background .3s, border-color .3s; }
+  .faq details[open] { background: rgba(255,255,255,.045); border-color: var(--line-2); }
+  .faq summary { list-style: none; cursor: pointer; padding: 20px 24px; font-weight: 600; font-size: 17px; display: flex; align-items: center; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: ""; margin-inline-start: auto; width: 12px; height: 12px; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: rotate(45deg) translateY(-3px); transition: transform .3s var(--ease); flex: none; }
+  .faq details[open] summary::after { transform: rotate(225deg) translateY(-3px); }
+  .faq .a { padding: 0 24px 22px; color: var(--ink-2); }
+  .faq .a a { color: var(--teal-hi); }
+
+  /* ---------- footer ---------- */
+  footer { margin-top: 60px; border-top: 1px solid var(--line); padding: 60px 0 40px; }
+  .foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 30px; }
+  .foot img.lock { height: 32px; width: auto; }
+  .foot p { color: var(--muted); font-size: 14px; max-width: 34ch; margin: 16px 0 0; }
+  .foot h4 { margin: 0 0 14px; font-size: 14px; font-weight: 600; }
+  .foot ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+  .foot a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color .2s; }
+  .foot a:hover { color: #fff; }
+  .legal { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 50px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; align-items: center; }
+  .legal img { height: 22px; width: auto; opacity: .7; }
+  .giant { margin-top: 40px; font-size: clamp(80px, 22vw, 300px); font-weight: 700; letter-spacing: -.06em; line-height: .8; text-align: center; background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0) 85%); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; direction: ltr; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1020px) {
+    .bento { grid-template-columns: 1fr 1fr; }
+    .tile.wide { grid-column: span 2; }
+    .programs { grid-template-columns: 1fr 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(2) { border-inline-end: 0; }
+    .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .foot { grid-template-columns: 1fr 1fr; }
+    .float-chip.c1, .float-chip.c3 { left: 2%; }
+    .float-chip.c2 { right: 2%; }
+  }
+  @media (max-width: 860px) {
+    .nav .links, .nav .actions .wa-cta { display: none; }
+    .burger { display: grid; }
+    .nav .actions { margin-inline-start: auto; }
+    .sheet {
+      display: block; position: fixed; inset: 72px 0 auto 0; z-index: 49; padding: 10px var(--gutter) 24px;
+      background: rgba(5, 12, 21, .96); backdrop-filter: blur(20px); border-bottom: 1px solid var(--line);
+      transform: translateY(-12px); opacity: 0; pointer-events: none; transition: opacity .3s var(--ease), transform .3s var(--ease);
+    }
+    .nav.open + .sheet { opacity: 1; transform: none; pointer-events: auto; }
+    .sheet a { display: block; padding: 14px 4px; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 18px; font-weight: 500; }
+    .sheet .btn { margin-top: 18px; width: 100%; border-bottom: 0; font-size: 16px; }
+    .story { grid-template-columns: 1fr; gap: 0; }
+    .story .sticky { position: sticky; top: 72px; height: auto; padding: 12px 0 20px; z-index: 1; order: -1; background: linear-gradient(180deg, var(--bg) 82%, transparent); }
+    .story .sticky .phone { width: 170px; border-radius: 30px; padding: 6px; }
+    .story .sticky .phone .screen { border-radius: 25px; }
+    .story .sticky .phone::before { width: 50px; height: 14px; top: 13px; }
+    .phone.dark .caption { font-size: 10px; bottom: 44px; left: 10px; right: 10px; }
+    .phone.dark .close { width: 24px; height: 24px; bottom: 12px; font-size: 11px; }
+    .phone.dark .status { top: 34px; font-size: 8px; }
+    .steps { padding: 0; }
+    .step { min-height: 46vh; align-items: flex-start; }
+    .step .ic { width: 38px; height: 38px; }
+    .cta-band { grid-template-columns: 1fr; }
+    .gem { height: 220px; order: -1; }
+    .gem .g { width: 130px; height: 130px; border-radius: 34px; }
+    .gem .g2 { width: 90px; height: 90px; transform: translate(50px, 40px) rotate(20deg); }
+    .visit { grid-template-columns: 1fr; }
+    .tile.split { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding-top: 120px; }
+    .bento, .programs { grid-template-columns: 1fr; }
+    .tile.wide, .prog.feature { grid-column: auto; }
+    .tile { min-height: 0; }
+    .stage { height: 600px; margin-top: 50px; }
+    .float-chip { font-size: 11.5px; padding: 8px 10px; gap: 8px; }
+    .float-chip b { font-size: 12.5px; }
+    .float-chip .ic { width: 26px; height: 26px; }
+    .float-chip.c1 { top: 6%; left: 0; }
+    .float-chip.c2 { top: 54%; right: 0; }
+    .float-chip { display: none; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat { padding: 24px 18px; }
+    .foot { grid-template-columns: 1fr; }
+    .handoff-steps { grid-template-columns: 1fr; }
+    .faq summary { padding: 18px 18px; font-size: 16px; }
+    .faq .a { padding: 0 18px 18px; }
+    .hero .cta .btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .hero h1 .w, .rise, [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="DAICO home"><img src="/brand/daico_lockup_white.png" alt="DAICO"></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#assistant" data-i18n="nav.assistant">Assistant</a>
+      <a href="#programs" data-i18n="nav.programs">Programs</a>
+      <a href="#visit" data-i18n="nav.visit">Visit</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <div class="actions">
+      <button class="lang" type="button" id="langBtn" aria-label="Switch language">العربية</button>
+      <a class="btn light wa-cta" href="{{TG_LINK}}" target="_blank" rel="noopener" data-i18n="nav.cta">Chat on Telegram</a>
+      <button class="burger" type="button" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="sheet" id="sheet">
+  <a href="#assistant" data-i18n="nav.assistant">Assistant</a>
+  <a href="#programs" data-i18n="nav.programs">Programs</a>
+  <a href="#visit" data-i18n="nav.visit">Visit</a>
+  <a href="#faq" data-i18n="nav.faq">FAQ</a>
+  <a class="btn light" href="{{TG_LINK}}" target="_blank" rel="noopener" data-i18n="nav.cta">Chat on Telegram</a>
+</div>
+
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow rise" style="animation-delay:.05s"><b data-i18n="hero.badge">New</b><span data-i18n="hero.eyebrow">King Saud University × SDAIA</span></span>
+      <h1 id="heroTitle" data-i18n="hero.title" data-split>Every DAICO question, answered in seconds.</h1>
+      <p class="lede rise" style="animation-delay:.9s" data-i18n="hero.lede">The Center of Excellence in Data and AI runs free programs with SDAIA Academy certificates. Ask our AI assistant on Telegram about tracks, courses, location and joining, in Arabic or English, any time.</p>
+      <div class="cta rise" style="animation-delay:1.05s">
+        <a class="btn orange" href="{{TG_LINK}}" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+          <span data-i18n="hero.cta1">Ask the assistant</span>
+        </a>
+        <a class="btn" href="#programs"><span data-i18n="hero.cta2">Explore programs</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="halo" aria-hidden="true"></div>
+      <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+
+      <div class="float-chip c1" aria-hidden="true"><span class="ic" style="background:rgba(47,167,199,.18)">⚡</span><div><b data-i18n="chip.1a">Replies in seconds</b><span data-i18n="chip.1b">around the clock</span></div></div>
+      <div class="float-chip c2" aria-hidden="true"><span class="ic" style="background:rgba(232,121,43,.18)">🎓</span><div><b data-i18n="chip.2a">SDAIA Academy</b><span data-i18n="chip.2b">certified courses</span></div></div>
+      <div class="float-chip c3" aria-hidden="true"><span class="ic" style="background:rgba(139,195,74,.18)">📍</span><div><b data-i18n="chip.3a">Building 31</b><span data-i18n="chip.3b">sent as a live pin</span></div></div>
+
+      <div class="phone" id="heroPhone" role="img" aria-label="A Telegram chat with the DAICO assistant">
+        <div class="screen">
+          <div class="wa-head">
+            <img src="/brand/daico_mark.png" alt="">
+            <div><div class="t">DAICO</div><div class="s" id="waStatus">online</div></div>
+          </div>
+          <div class="wa-body" id="waBody"></div>
+          <div class="wa-input"><span>Message</span><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12z"/></svg></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PARTNERS ================= -->
+  <section class="partners" aria-label="Partners">
+    <p data-i18n="partners.title">Built with</p>
+    <div class="marquee">
+      <div class="track" id="track">
+        <img src="/brand/sdaia_white.png" alt="SDAIA"><span>King Saud University</span><span>SDAIA Academy</span><span>DevAI</span><span>College of Computer and Information Sciences</span><span>Data Science</span><span>AI Engineering</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ASSISTANT BENTO ================= -->
+  <section class="block" id="assistant">
+    <div class="wrap center">
+      <span class="kicker" data-reveal data-i18n="as.kicker">The assistant</span>
+      <h2 class="title" data-reveal style="--d:.08s" data-i18n="as.title">Ask smarter, together</h2>
+      <p class="sub" data-reveal style="--d:.16s" data-i18n="as.sub">One Telegram bot for everything about DAICO. It knows the programs, sends the exact location, and brings in a person when that's what you need.</p>
+    </div>
+    <div class="wrap">
+      <div class="bento">
+        <article class="tile" data-reveal data-glow>
+          <h3 data-i18n="b1.t">Instant answers</h3>
+          <p data-i18n="b1.p">Programs, certificates, fees, dates. Short, accurate replies straight from the center's own knowledge.</p>
+          <div class="vis mini-chat" id="miniChat">
+            <div class="row on"><span class="av ai"></span><span class="tx"><b>DAICO</b><span dir="auto">البرامج مجانية وبشهادة من أكاديمية سدايا</span></span></div>
+            <div class="row"><span class="av">ر</span><span class="tx"><b dir="auto">ريم</b><span dir="auto">وين المركز بالضبط؟</span></span></div>
+            <div class="row"><span class="av">F</span><span class="tx"><b>Faisal</b><span>Is there a certificate?</span></span></div>
+          </div>
+        </article>
+
+        <article class="tile" data-reveal style="--d:.08s" data-glow>
+          <h3 data-i18n="b2.t">Voice notes, understood</h3>
+          <p data-i18n="b2.p">Send a voice note instead of typing. It's transcribed and answered like any message.</p>
+          <div class="vis">
+            <div class="wave" id="wave" aria-hidden="true"></div>
+            <div class="transcript">“<b>متى يفتح التقديم للمسارات؟</b>”</div>
+          </div>
+        </article>
+
+        <article class="tile" data-reveal style="--d:.16s" data-glow>
+          <h3 data-i18n="b3.t">The exact pin</h3>
+          <p data-i18n="b3.p">Ask where we are and get a real map pin for Building 31, plus the parking walk-through videos.</p>
+          <div class="vis">
+            <div class="map" aria-hidden="true"><i class="road r1"></i><i class="road r2"></i><div class="bld">31</div><div class="pinx"><span></span></div></div>
+          </div>
+        </article>
+
+        <article class="tile wide split" data-reveal data-glow>
+          <div>
+            <h3 data-i18n="b4.t">A human when it matters</h3>
+            <p data-i18n="b4.p">Complaints, sensitive topics and anything outside what it knows go straight to DAICO staff. The bot steps back so you and a person never talk over each other.</p>
+            <div class="handoff-steps">
+              <div><b data-i18n="b4.s1">1 · Flags it</b><span data-i18n="b4.s1d">spots what it shouldn't answer</span></div>
+              <div><b data-i18n="b4.s2">2 · Alerts staff</b><span data-i18n="b4.s2d">on the team dashboard</span></div>
+              <div><b data-i18n="b4.s3">3 · Steps back</b><span data-i18n="b4.s3d">a person takes over</span></div>
+            </div>
+          </div>
+          <div class="orbit" aria-hidden="true">
+            <div class="ring r2"><b>م</b><b class="s">S</b><b>ن</b></div>
+            <div class="ring r1"><b class="s">ع</b><b>K</b></div>
+            <div class="core"></div>
+          </div>
+        </article>
+
+        <article class="tile" data-reveal style="--d:.08s" data-glow>
+          <h3 data-i18n="b5.t">Your language, your dialect</h3>
+          <p data-i18n="b5.p">Saudi Arabic or English. It answers in the language you write in.</p>
+          <div class="vis langs">
+            <div class="b2 ar">وش الفرق بين المسارات والدورات؟</div>
+            <div class="b2 r ar">المسارات فصل كامل بخمس دورات، والدورات قصيرة وأغلبها بالصيف ☀️</div>
+            <div class="b2">Can I join from another college?</div>
+            <div class="b2 r">Yes, every college and university is welcome.</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STICKY STORY ================= -->
+  <section class="block" style="padding-top:0">
+    <div class="wrap center">
+      <span class="kicker" data-reveal data-i18n="st.kicker">How it feels</span>
+      <h2 class="title" data-reveal style="--d:.08s" data-i18n="st.title">Talk to DAICO, wherever you are</h2>
+    </div>
+    <div class="wrap story" id="story">
+      <div class="steps" id="steps">
+        <div class="step on" data-cap="cap.1">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM19 11a7 7 0 0 1-14 0M12 18v3"/></svg></span>
+          <div><h3 data-i18n="st.1t">Speak, and it listens</h3><p data-i18n="st.1p">Voice notes in any accent become clear questions with clear answers.</p></div>
+        </div>
+        <div class="step" data-cap="cap.2">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg></span>
+          <div><h3 data-i18n="st.2t">Pick from a menu, or just ask</h3><p data-i18n="st.2p">First message? You get a short menu: programs, location, join a group, contact. Reply with a number or a full sentence.</p></div>
+        </div>
+        <div class="step" data-cap="cap.3">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20h5v-2a4 4 0 0 0-3-3.9M9 20H2v-2a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v2zM12 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/></svg></span>
+          <div><h3 data-i18n="st.3t">Join the right community</h3><p data-i18n="st.3p">It asks one thing, student or female student, then sends the matching WhatsApp group where every announcement lands.</p></div>
+        </div>
+        <div class="step" data-cap="cap.4">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-7-6.2-7-12a7 7 0 1 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <div><h3 data-i18n="st.4t">Honest when it doesn't know</h3><p data-i18n="st.4p">Dates, seats and requirements are announced in the groups. It says so plainly and points you to the team, instead of guessing.</p></div>
+        </div>
+      </div>
+      <div class="sticky">
+        <div class="phone dark" aria-hidden="true">
+          <div class="screen">
+            <div class="status"><i></i><span data-i18n="ph.listen">LISTENING</span></div>
+            <canvas id="orb"></canvas>
+            <div class="caption" id="caption"></div>
+            <div class="close">✕</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROGRAMS ================= -->
+  <section class="block" id="programs">
+    <div class="wrap">
+      <span class="kicker" data-reveal data-i18n="pg.kicker">Programs</span>
+      <h2 class="title" data-reveal style="--d:.08s" data-i18n="pg.title">Learn data and AI, free, at KSU</h2>
+      <p class="sub" data-reveal style="--d:.16s" data-i18n="pg.sub">Open to every student, from any university and any college. Evenings, usually 4 to 9 pm, at the center.</p>
+      <div class="programs">
+        <article class="prog feature" data-reveal>
+          <span class="tag" data-i18n="p1.tag">Full semester · with SDAIA Academy</span>
+          <h3 data-i18n="p1.t">Tracks</h3>
+          <p data-i18n="p1.p">Five courses each semester, and an SDAIA Academy certificate for every course.</p>
+          <div class="tracks"><span data-i18n="p1.a">AI Engineering · female students</span><span data-i18n="p1.b">Data Science · male students</span></div>
+        </article>
+        <article class="prog" data-reveal style="--d:.08s;--glow:rgba(47,167,199,.3)">
+          <span class="tag" data-i18n="p2.tag">14 weeks · credit course</span>
+          <h3 data-i18n="p2.t">Advanced Software Engineering with AI</h3>
+          <p data-i18n="p2.p">A university course taught at the center and built on SDAIA's DevAI platform. Register through the university system.</p>
+        </article>
+        <article class="prog" data-reveal style="--glow:rgba(129,112,230,.3)">
+          <span class="tag" data-i18n="p3.tag">Two semesters · weekly mentor</span>
+          <h3 data-i18n="p3.t">Graduation project support</h3>
+          <p data-i18n="p3.p">Build your capstone on DevAI with an SDAIA engineer each week. Prototype to SDAIA in term one, final demo in term two.</p>
+        </article>
+        <article class="prog" data-reveal style="--d:.08s;--glow:rgba(245,154,85,.3)">
+          <span class="tag" data-i18n="p4.tag">Mostly summer</span>
+          <h3 data-i18n="p4.t">Courses and bootcamps</h3>
+          <p data-i18n="p4.p">Short, intensive courses with SDAIA Academy through the year, with a certificate when you finish.</p>
+        </article>
+        <article class="prog" data-reveal style="--d:.16s;--glow:rgba(139,195,74,.3)">
+          <span class="tag" data-i18n="p5.tag">Open · no registration</span>
+          <h3 data-i18n="p5.t">DAICO &amp; Coffee</h3>
+          <p data-i18n="p5.p">Open talks with experts and speakers. Just show up.</p>
+        </article>
+        <article class="prog" data-reveal style="--glow:rgba(210,80,127,.3)">
+          <span class="tag" data-i18n="p6.tag">Hackathon</span>
+          <h3 data-i18n="p6.t">DAICOthon</h3>
+          <p data-i18n="p6.p">A short hackathon during the year. Build something real with a team.</p>
+        </article>
+        <article class="prog" data-reveal style="--d:.08s;--glow:rgba(47,167,199,.3)">
+          <span class="tag" data-i18n="p7.tag">Co-op</span>
+          <h3 data-i18n="p7.t">SDAIA co-op training</h3>
+          <p data-i18n="p7.p">DAICO nominates its students for co-op training at SDAIA. Apply through a form shared before each semester.</p>
+        </article>
+        <article class="prog" data-reveal style="--d:.16s;--glow:rgba(232,121,43,.3)">
+          <span class="tag" data-i18n="p8.tag">National platform</span>
+          <h3>DevAI</h3>
+          <p data-i18n="p8.p">SDAIA's platform for AI-assisted software development, in the center's lab and on your own laptop after an NDA.</p>
+        </article>
+      </div>
+
+      <div class="stats" data-reveal>
+        <div class="stat"><div class="n num" data-count="28">0</div><div class="l" data-i18n="s1">programs and events since May 2026</div></div>
+        <div class="stat"><div class="n num" data-count="900">0</div><div class="l" data-i18n="s2">students took part</div></div>
+        <div class="stat"><div class="n num" data-count="550">0</div><div class="l" data-i18n="s3">SDAIA Academy certificates</div></div>
+        <div class="stat"><div class="n num" data-count="900">0</div><div class="l" data-i18n="s4">members in the community</div></div>
+      </div>
+      <p class="fine" data-i18n="s.fine">Estimates as of October 2026, updated each semester.</p>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="block" style="padding-top:20px">
+    <div class="wrap">
+      <div class="cta-band" data-reveal>
+        <div>
+          <h2 data-i18n="cta.t">Join the DAICO community</h2>
+          <p data-i18n="cta.p">Every announcement and application opens in the groups first. Pick yours, or just ask the assistant.</p>
+          <div class="btns">
+            <a class="btn light" href="https://chat.whatsapp.com/B6RWWkiuZsjCPDulNEpdAZ" target="_blank" rel="noopener" data-i18n="cta.b1">Male students group</a>
+            <a class="btn light" href="https://chat.whatsapp.com/K4hG8HLkpomFCc7JkbDpLZ" target="_blank" rel="noopener" data-i18n="cta.b2">Female students group</a>
+            <a class="btn" href="{{TG_LINK}}" target="_blank" rel="noopener" data-i18n="cta.b3">Ask the assistant</a>
+          </div>
+        </div>
+        <div class="gem" aria-hidden="true"><div class="g"></div><div class="g g2"></div><img src="/brand/daico_mark.png" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VISIT ================= -->
+  <section class="block" id="visit">
+    <div class="wrap">
+      <span class="kicker" data-reveal data-i18n="v.kicker">Visit</span>
+      <h2 class="title" data-reveal style="--d:.08s" data-i18n="v.title">Find us at Building 31</h2>
+      <div class="visit">
+        <div class="vcard" data-reveal>
+          <h3 data-i18n="v.ct">The center</h3>
+          <dl>
+            <dt data-i18n="v.w">Where</dt><dd data-i18n="v.wv">Building 31, College of Computer and Information Sciences, King Saud University</dd>
+            <dt data-i18n="v.h">When</dt><dd data-i18n="v.hv">Programs usually run 4 to 9 pm</dd>
+            <dt data-i18n="v.e">Email</dt><dd><a href="mailto:info@daicocenter.com">info@daicocenter.com</a></dd>
+            <dt data-i18n="v.d">Director</dt><dd><span data-i18n="v.dv">Dr. Sultan Mohammed Alsarra</span> · <a href="mailto:salsarra@ksu.edu.sa">salsarra@ksu.edu.sa</a></dd>
+          </dl>
+        </div>
+        <div class="vlinks" data-reveal style="--d:.1s">
+          <a href="https://maps.app.goo.gl/fdgnbAQY3c9edLjn9" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s-7-6.2-7-12a7 7 0 1 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b data-i18n="v.l1">Open in Google Maps</b><span data-i18n="v.l1d">College of Computer and Information Sciences</span></span></a>
+          <a href="https://www.youtube.com/shorts/mSQnItK_b5E" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span><b data-i18n="v.l2">Getting to the college and parking</b><span data-i18n="v.l2d">Short video</span></span></a>
+          <a href="https://youtube.com/shorts/TT3-MtyJf5E" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span><b data-i18n="v.l3">From parking to DAICO</b><span data-i18n="v.l3d">Short video</span></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="block" id="faq" style="padding-top:20px">
+    <div class="wrap center">
+      <span class="kicker" data-reveal data-i18n="f.kicker">FAQ</span>
+      <h2 class="title" data-reveal style="--d:.08s" data-i18n="f.title">Good questions</h2>
+    </div>
+    <div class="wrap">
+      <div class="faq">
+        <details data-reveal><summary data-i18n="f.q1">Are the programs free?</summary><div class="a" data-i18n="f.a1">Yes. All DAICO programs are free.</div></details>
+        <details data-reveal><summary data-i18n="f.q2">Who can join?</summary><div class="a" data-i18n="f.a2">Every student, male or female, from any university and any college. Only the credit course registers through the King Saud University system.</div></details>
+        <details data-reveal><summary data-i18n="f.q3">Will I get a certificate?</summary><div class="a" data-i18n="f.a3">Yes. Tracks and courses come with a certificate from SDAIA Academy.</div></details>
+        <details data-reveal><summary data-i18n="f.q4">When do applications open?</summary><div class="a" data-i18n="f.a4">At the start of each semester. They are announced in the WhatsApp groups and by university email first. The current cohort is full.</div></details>
+        <details data-reveal><summary data-i18n="f.q5">How do I register for the AI software engineering course?</summary><div class="a" data-i18n="f.a5">Through the university registration system during the registration period.</div></details>
+        <details data-reveal><summary data-i18n="f.q6">I have a question the site doesn't answer.</summary><div class="a"><span data-i18n="f.a6">Ask the assistant on Telegram, or email</span> <a href="mailto:info@daicocenter.com">info@daicocenter.com</a>.</div></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img class="lock" src="/brand/daico_lockup_white.png" alt="DAICO">
+        <p data-i18n="ft.p">The Center of Excellence in Data and AI at King Saud University, in partnership with SDAIA.</p>
+      </div>
+      <div><h4 data-i18n="ft.c1">Center</h4><ul><li><a href="#assistant" data-i18n="nav.assistant">Assistant</a></li><li><a href="#programs" data-i18n="nav.programs">Programs</a></li><li><a href="#visit" data-i18n="nav.visit">Visit</a></li><li><a href="#faq" data-i18n="nav.faq">FAQ</a></li></ul></div>
+      <div><h4 data-i18n="ft.c2">Community</h4><ul><li><a href="https://chat.whatsapp.com/B6RWWkiuZsjCPDulNEpdAZ" target="_blank" rel="noopener" data-i18n="cta.b1">Male students group</a></li><li><a href="https://chat.whatsapp.com/K4hG8HLkpomFCc7JkbDpLZ" target="_blank" rel="noopener" data-i18n="cta.b2">Female students group</a></li><li><a href="{{TG_LINK}}" target="_blank" rel="noopener" data-i18n="nav.cta">Chat on Telegram</a></li></ul></div>
+      <div><h4 data-i18n="ft.c3">Contact</h4><ul><li><a href="mailto:info@daicocenter.com">info@daicocenter.com</a></li><li><a href="https://maps.app.goo.gl/fdgnbAQY3c9edLjn9" target="_blank" rel="noopener" data-i18n="ft.bld">Building 31, CCIS</a></li><li><a href="/dashboard" data-i18n="ft.staff">Staff console</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span id="yr">2026</span> DAICO · <span data-i18n="ft.ksu">King Saud University</span></span><img src="/brand/sdaia_white.png" alt="SDAIA"></div>
+    <div class="giant" aria-hidden="true">DAICO</div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- Arabic copy (English lives in the HTML) ----------
+  const AR = {
+    'nav.assistant': 'المساعد', 'nav.programs': 'البرامج', 'nav.visit': 'زيارتنا', 'nav.faq': 'الأسئلة', 'nav.cta': 'كلّمنا على تيليجرام',
+    'hero.badge': 'جديد', 'hero.eyebrow': 'جامعة الملك سعود × سدايا',
+    'hero.title': 'كل سؤال عن دايكو، جوابه خلال ثواني.',
+    'hero.lede': 'مركز التميز في البيانات والذكاء الاصطناعي يقدم برامج مجانية بشهادات من أكاديمية سدايا. اسأل مساعدنا الذكي على تيليجرام عن المسارات والدورات والموقع والانضمام، بالعربي أو الإنجليزي، في أي وقت.',
+    'hero.cta1': 'اسأل المساعد', 'hero.cta2': 'تعرّف على البرامج',
+    'chip.1a': 'رد خلال ثواني', 'chip.1b': 'على مدار الساعة', 'chip.2a': 'أكاديمية سدايا', 'chip.2b': 'دورات بشهادات', 'chip.3a': 'مبنى ٣١', 'chip.3b': 'يوصلك كموقع مباشر',
+    'partners.title': 'بالشراكة مع',
+    'as.kicker': 'المساعد', 'as.title': 'اسأل بذكاء، معًا', 'as.sub': 'بوت تيليجرام واحد لكل ما يخص دايكو. يعرف البرامج، ويرسل الموقع بالضبط، ويحوّلك لشخص من الفريق إذا احتجت.',
+    'b1.t': 'إجابات فورية', 'b1.p': 'البرامج والشهادات والرسوم والمواعيد. ردود قصيرة ودقيقة من معلومات المركز نفسه.',
+    'b2.t': 'يفهم الرسائل الصوتية', 'b2.p': 'أرسل فويس بدل الكتابة، ويتحوّل لنص ويُجاوب عليه مثل أي رسالة.',
+    'b3.t': 'الموقع بالضبط', 'b3.p': 'اسأل وين المركز ويوصلك موقع حقيقي على الخريطة لمبنى ٣١، مع فيديوهات الطريق من المواقف.',
+    'b4.t': 'شخص حقيقي وقت الحاجة', 'b4.p': 'الشكاوى والمواضيع الحساسة وأي شيء خارج معرفته يروح مباشرة لفريق دايكو. والبوت يتوقف عشان ما يتداخل الكلام بينك وبين الموظف.',
+    'b4.s1': '١ · ينتبه', 'b4.s1d': 'يعرف وش ما يصير يجاوب عليه', 'b4.s2': '٢ · ينبّه الفريق', 'b4.s2d': 'في لوحة الفريق', 'b4.s3': '٣ · يتوقف', 'b4.s3d': 'ويكمل معك شخص من الفريق',
+    'b5.t': 'بلغتك ولهجتك', 'b5.p': 'عربي سعودي أو إنجليزي. يرد بنفس اللغة اللي تكتب فيها.',
+    'st.kicker': 'التجربة', 'st.title': 'كلّم دايكو من أي مكان',
+    'st.1t': 'تكلّم، وهو يسمعك', 'st.1p': 'الرسائل الصوتية بأي لهجة تتحول لأسئلة واضحة وإجابات واضحة.',
+    'st.2t': 'اختر من القائمة، أو اسأل مباشرة', 'st.2p': 'أول رسالة؟ توصلك قائمة قصيرة: البرامج، الموقع، الانضمام، التواصل. رد برقم أو بجملة كاملة.',
+    'st.3t': 'انضم للمجتمع الصح', 'st.3p': 'يسألك سؤال واحد: طالب أو طالبة؟ ويرسل لك رابط القروب المناسب اللي تنزل فيه كل الإعلانات.',
+    'st.4t': 'صريح لما ما يعرف', 'st.4p': 'المواعيد والمقاعد والشروط تُعلن في القروبات. يقولها لك بوضوح ويوجهك للفريق بدل ما يخمّن.',
+    'ph.listen': 'يستمع',
+    'cap.1': ['متى يفتح التقديم', 'للمسارات الجاية؟'], 'cap.2': ['٢', 'الموقع'], 'cap.3': ['أبي أنضم لقروب', 'الطالبات'], 'cap.4': ['كم عدد المقاعد', 'المتاحة؟'],
+    'pg.kicker': 'البرامج', 'pg.title': 'تعلّم البيانات والذكاء الاصطناعي، مجانًا، في الجامعة', 'pg.sub': 'مفتوحة لكل الطلاب والطالبات من أي جامعة ومن أي كلية. مسائية، غالبًا من ٤ إلى ٩ مساءً، في مقر المركز.',
+    'p1.tag': 'فصل دراسي كامل · مع أكاديمية سدايا', 'p1.t': 'المسارات', 'p1.p': 'خمس دورات كل فصل، ولكل دورة شهادة من أكاديمية سدايا.', 'p1.a': 'هندسة الذكاء الاصطناعي · للطالبات', 'p1.b': 'علوم البيانات · للطلاب',
+    'p2.tag': '١٤ أسبوعًا · مقرر معتمد', 'p2.t': 'هندسة البرمجيات المتقدمة بالذكاء الاصطناعي', 'p2.p': 'مقرر جامعي يُدرّس في المركز ومبني على منصة ديفاي من سدايا. التسجيل عن طريق نظام الجامعة.',
+    'p3.tag': 'فصلين · مهندس أسبوعيًا', 'p3.t': 'دعم مشاريع التخرج', 'p3.p': 'ابنِ مشروع تخرجك على ديفاي مع مهندس من سدايا كل أسبوع. النموذج الأولي نهاية الفصل الأول، والعرض النهائي نهاية الثاني.',
+    'p4.tag': 'أغلبها في الصيف', 'p4.t': 'الدورات والمعسكرات', 'p4.p': 'دورات قصيرة ومكثفة مع أكاديمية سدايا على مدار السنة، بشهادة عند الإتمام.',
+    'p5.tag': 'مفتوح · بدون تسجيل', 'p5.t': 'دايكو وقهوة', 'p5.p': 'لقاءات مفتوحة مع خبراء ومتحدثين. تعال بس.',
+    'p6.tag': 'هاكاثون', 'p6.t': 'دايكوثون', 'p6.p': 'هاكاثون قصير خلال السنة. ابنِ شيء حقيقي مع فريقك.',
+    'p7.tag': 'تدريب تعاوني', 'p7.t': 'التدريب التعاوني في سدايا', 'p7.p': 'دايكو يرشّح طلابه للتدريب التعاوني في سدايا، عبر نموذج يُعلن قبل كل فصل.',
+    'p8.tag': 'منصة وطنية', 'p8.p': 'منصة سدايا لتطوير البرمجيات بالذكاء الاصطناعي، في معمل المركز وعلى جهازك بعد توقيع اتفاقية عدم إفصاح.',
+    's1': 'برنامج وفعالية منذ مايو ٢٠٢٦', 's2': 'طالب وطالبة شاركوا', 's3': 'شهادة من أكاديمية سدايا', 's4': 'عضو في المجتمع', 's.fine': 'أرقام تقديرية حتى أكتوبر ٢٠٢٦، تُحدَّث كل فصل.',
+    'cta.t': 'انضم لمجتمع دايكو', 'cta.p': 'كل الإعلانات والتقديم تنزل في القروبات أول. اختر قروبك، أو اسأل المساعد.', 'cta.b1': 'قروب الطلاب', 'cta.b2': 'قروب الطالبات', 'cta.b3': 'اسأل المساعد',
+    'v.kicker': 'زيارتنا', 'v.title': 'تلقانا في مبنى ٣١', 'v.ct': 'المركز', 'v.w': 'المكان', 'v.wv': 'مبنى ٣١، كلية علوم الحاسب والمعلومات، جامعة الملك سعود', 'v.h': 'الوقت', 'v.hv': 'البرامج غالبًا من ٤ إلى ٩ مساءً', 'v.e': 'البريد', 'v.d': 'مدير المركز', 'v.dv': 'د. سلطان محمد السراء',
+    'v.l1': 'افتح في خرائط قوقل', 'v.l1d': 'كلية علوم الحاسب والمعلومات', 'v.l2': 'الوصول للكلية والمواقف', 'v.l2d': 'فيديو قصير', 'v.l3': 'من المواقف إلى دايكو', 'v.l3d': 'فيديو قصير',
+    'f.kicker': 'الأسئلة', 'f.title': 'أسئلة في محلها',
+    'f.q1': 'هل البرامج مجانية؟', 'f.a1': 'نعم، كل برامج دايكو مجانية.',
+    'f.q2': 'مين يقدر ينضم؟', 'f.a2': 'كل الطلاب والطالبات من أي جامعة ومن أي كلية. المقرر الجامعي فقط يُسجَّل عن طريق نظام جامعة الملك سعود.',
+    'f.q3': 'فيه شهادة؟', 'f.a3': 'نعم، المسارات والدورات بشهادة من أكاديمية سدايا.',
+    'f.q4': 'متى يفتح التقديم؟', 'f.a4': 'مع بداية كل فصل دراسي، ويُعلن أول في قروبات واتساب وعلى البريد الجامعي. الدفعة الحالية مكتملة.',
+    'f.q5': 'كيف أسجل في مقرر هندسة البرمجيات بالذكاء الاصطناعي؟', 'f.a5': 'عن طريق نظام الجامعة في فترة التسجيل.',
+    'f.q6': 'عندي سؤال ما لقيت جوابه هنا.', 'f.a6': 'اسأل المساعد على تيليجرام، أو راسلنا على',
+    'ft.p': 'مركز التميز في البيانات والذكاء الاصطناعي بجامعة الملك سعود، بالشراكة مع سدايا.', 'ft.c1': 'المركز', 'ft.c2': 'المجتمع', 'ft.c3': 'التواصل', 'ft.bld': 'مبنى ٣١، كلية الحاسب', 'ft.staff': 'لوحة الفريق', 'ft.ksu': 'جامعة الملك سعود',
+  };
+  const EN_CAP = { 'cap.1': ['When do applications open', 'for the next tracks?'], 'cap.2': ['2', 'Location'], 'cap.3': ['I want to join the', "female students' group"], 'cap.4': ['How many seats', 'are available?'] };
+  const EN = {};
+  $$('[data-i18n]').forEach((n) => { if (!(n.dataset.i18n in EN)) EN[n.dataset.i18n] = n.textContent.trim(); });
+
+  let lang = 'en';
+  let saved = null;
+  try { saved = localStorage.getItem('daicoLang'); } catch {}
+  lang = saved === 'ar' || saved === 'en' ? saved : (navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en';
+
+  // The marquee loops by sliding half its width, so it needs two copies of the row.
+  const track = $('#track');
+  [...track.children].forEach((n) => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.append(c); });
+
+  function splitWords(h) {
+    const words = h.textContent.trim().split(/\s+/);
+    h.replaceChildren();
+    words.forEach((w, i) => {
+      const s = document.createElement('span');
+      s.className = 'w' + (i >= words.length - 2 ? ' grad' : '');
+      s.style.animationDelay = (0.15 + i * 0.07) + 's';
+      s.textContent = w;
+      h.append(s, i < words.length - 1 ? ' ' : '');
+    });
+  }
+
+  function setLang(l) {
+    lang = l;
+    const ar = l === 'ar';
+    document.documentElement.lang = l;
+    document.documentElement.dir = ar ? 'rtl' : 'ltr';
+    $$('[data-i18n]').forEach((n) => {
+      const v = (ar ? AR : EN)[n.dataset.i18n];
+      if (typeof v === 'string') n.textContent = v;
+    });
+    splitWords($('#heroTitle'));
+    $('#langBtn').textContent = ar ? 'English' : 'العربية';
+    $('#langBtn').setAttribute('aria-label', ar ? 'Switch to English' : 'التبديل إلى العربية');
+    document.title = ar ? 'دايكو · مركز التميز في البيانات والذكاء الاصطناعي' : 'DAICO · Data and AI Center of Excellence';
+    try { localStorage.setItem('daicoLang', l); } catch {}
+    setCaption(activeStep, true);
+  }
+  $('#langBtn').addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar'));
+
+  // ---------- nav ----------
+  const nav = $('#nav');
+  const onScrollNav = () => nav.classList.toggle('scrolled', scrollY > 20);
+  addEventListener('scroll', onScrollNav, { passive: true });
+  onScrollNav();
+  $('#burger').addEventListener('click', () => {
+    const open = !nav.classList.contains('open');
+    nav.classList.toggle('open', open);
+    $('#burger').setAttribute('aria-expanded', String(open));
+  });
+  $$('#sheet a').forEach((a) => a.addEventListener('click', () => { nav.classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false'); }));
+
+  // ---------- reveal ----------
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .14, rootMargin: '0px 0px -40px 0px' });
+  $$('[data-reveal]').forEach((n) => io.observe(n));
+
+  // ---------- counters ----------
+  const co = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    co.unobserve(e.target);
+    $$('[data-count]', e.target).forEach((n) => {
+      const to = Number(n.dataset.count);
+      const t0 = performance.now();
+      const fmt = (v) => (lang === 'ar' ? v.toLocaleString('ar-SA') : v.toLocaleString('en-US')) + '+';
+      if (reduce) { n.textContent = fmt(to); return; }
+      const tick = (t) => {
+        const p = Math.min(1, (t - t0) / 1600);
+        n.textContent = fmt(Math.round(to * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }), { threshold: .4 });
+  co.observe($('.stats'));
+
+  // ---------- hero phone: tilts up as you scroll ----------
+  const phone = $('#heroPhone');
+  const stage = $('#stage');
+  let ticking = false;
+  function heroScroll() {
+    ticking = false;
+    const r = stage.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, 1 - r.top / innerHeight));
+    const rx = 28 * (1 - p), ty = 120 * (1 - p), sc = .86 + .14 * p;
+    phone.style.transform = `translateY(${ty}px) rotateX(${rx}deg) scale(${sc})`;
+  }
+  if (!reduce) {
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(heroScroll); } }, { passive: true });
+    heroScroll();
+  }
+
+  // ---------- hero chat: a real conversation, typed out ----------
+  const body = $('#waBody');
+  const status = $('#waStatus');
+  const SCRIPT = [
+    { who: 'u', t: 'السلام عليكم، وش البرامج اللي عندكم؟', wait: 900 },
+    { who: 'a', t: 'وعليكم السلام 👋\nعندنا:\n• المسارات مع أكاديمية سدايا\n• مقرر هندسة البرمجيات بالذكاء الاصطناعي\n• دعم مشاريع التخرج\nكلها مجانية وبشهادات.', wait: 1600 },
+    { who: 'u', t: 'وين مكانكم؟', wait: 900 },
+    { who: 'a', t: 'مبنى ٣١، كلية علوم الحاسب والمعلومات 📍', wait: 1300 },
+    { who: 'loc', wait: 700 },
+  ];
+  const now = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  function bubble(step) {
+    const b = document.createElement('div');
+    if (step.who === 'loc') {
+      b.className = 'b a loc';
+      const map = document.createElement('div'); map.className = 'map';
+      const pin = document.createElement('i'); pin.className = 'pin'; map.append(pin);
+      const cap = document.createElement('div'); cap.className = 'cap'; cap.textContent = 'دايكو – مبنى ٣١';
+      const m = document.createElement('span'); m.className = 'm'; m.textContent = now();
+      cap.append(m);
+      b.append(map, cap);
+    } else {
+      b.className = 'b ' + step.who;
+      b.textContent = step.t;
+      const m = document.createElement('span'); m.className = 'm'; m.textContent = now() + (step.who === 'u' ? ' ✓✓' : '');
+      b.append(m);
+    }
+    return b;
+  }
+  async function playChat() {
+    for (;;) {
+      body.replaceChildren();
+      for (const step of SCRIPT) {
+        if (step.who !== 'u') {
+          status.textContent = 'typing…'; status.classList.add('typing');
+          const d = document.createElement('div'); d.className = 'dots'; d.innerHTML = '<i></i><i></i><i></i>';
+          body.append(d);
+          await sleep(step.wait);
+          d.remove();
+          status.textContent = 'online'; status.classList.remove('typing');
+        } else {
+          await sleep(step.wait);
+        }
+        body.append(bubble(step));
+        while (body.scrollHeight > body.clientHeight + 4 && body.children.length > 2) body.firstElementChild.remove();
+      }
+      await sleep(5200);
+    }
+  }
+  if (reduce) { SCRIPT.forEach((s) => body.append(bubble(s))); while (body.scrollHeight > body.clientHeight + 4 && body.children.length > 2) body.firstElementChild.remove(); }
+  else playChat();
+
+  // ---------- bento: cursor glow, rotating chat list, waveform ----------
+  $$('[data-glow]').forEach((t) => t.addEventListener('pointermove', (e) => {
+    const r = t.getBoundingClientRect();
+    t.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    t.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+  const rows = $$('#miniChat .row');
+  let on = 0;
+  if (!reduce) setInterval(() => { rows[on].classList.remove('on'); on = (on + 1) % rows.length; rows[on].classList.add('on'); }, 2400);
+  const wave = $('#wave');
+  for (let i = 0; i < 38; i++) {
+    const b = document.createElement('i');
+    b.style.setProperty('--i', i);
+    b.style.setProperty('--h', (25 + Math.abs(Math.sin(i * 1.7)) * 70) + '%');
+    wave.append(b);
+  }
+
+  // ---------- sticky story: active step + caption ----------
+  const steps = $$('#steps .step');
+  let activeStep = 0;
+  function setCaption(i, force) {
+    if (i === activeStep && !force) return;
+    activeStep = i;
+    steps.forEach((s, k) => s.classList.toggle('on', k === i));
+    const key = steps[i].dataset.cap;
+    const [a, b] = (lang === 'ar' ? AR : EN_CAP)[key];
+    const c = $('#caption');
+    c.style.opacity = 0;
+    setTimeout(() => {
+      c.replaceChildren(a + ' ');
+      const s = document.createElement('span'); s.textContent = b; c.append(s);
+      c.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      c.style.opacity = 1;
+    }, force ? 0 : 200);
+  }
+  function storyScroll() {
+    const mid = innerHeight * (innerWidth <= 860 ? .62 : .5);
+    let best = 0, bestD = Infinity;
+    steps.forEach((s, i) => {
+      const r = s.getBoundingClientRect();
+      const d = Math.abs(r.top + r.height / 2 - mid);
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    setCaption(best);
+  }
+  addEventListener('scroll', storyScroll, { passive: true });
+
+  // ---------- the orb: a geodesic wireframe that turns and pulses ----------
+  const cv = $('#orb');
+  const ctx = cv.getContext('2d');
+  const pts = [];
+  const N = 160;
+  for (let i = 0; i < N; i++) {
+    const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = i * Math.PI * (3 - Math.sqrt(5));
+    pts.push([Math.cos(th) * r, y, Math.sin(th) * r]);
+  }
+  const pairs = [];
+  for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+    const d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1], pts[i][2] - pts[j][2]);
+    if (d < .36) pairs.push([i, j]);
+  }
+  let t = 0, visible = false;
+  new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible && !reduce) requestAnimationFrame(drawOrb); }, { threshold: 0 }).observe(cv);
+  function drawOrb() {
+    const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
+    if (!w || !h) { if (visible) requestAnimationFrame(drawOrb); return; }
+    if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const pulse = 1 + Math.sin(t * .045) * .04 + Math.sin(t * .11) * .015;
+    const R = Math.min(w, h) * .34 * pulse, cx = w / 2, cy = h / 2;
+    const g = ctx.createRadialGradient(cx, cy, R * .2, cx, cy, R * 1.5);
+    g.addColorStop(0, 'rgba(232,121,43,.22)'); g.addColorStop(.6, 'rgba(129,112,230,.08)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    const a = t * .006, b = .5 + Math.sin(t * .003) * .2;
+    const P = pts.map(([x, y, z]) => {
+      const x1 = x * Math.cos(a) - z * Math.sin(a), z1 = x * Math.sin(a) + z * Math.cos(a);
+      const y2 = y * Math.cos(b) - z1 * Math.sin(b), z2 = y * Math.sin(b) + z1 * Math.cos(b);
+      return [cx + x1 * R, cy + y2 * R, z2];
+    });
+    ctx.lineWidth = 1;
+    for (const [i, j] of pairs) {
+      const depth = (P[i][2] + P[j][2] + 2) / 4;
+      ctx.strokeStyle = `rgba(255,${Math.round(200 + 40 * depth)},${Math.round(220 + 30 * depth)},${.05 + depth * .5})`;
+      ctx.beginPath(); ctx.moveTo(P[i][0], P[i][1]); ctx.lineTo(P[j][0], P[j][1]); ctx.stroke();
+    }
+    ctx.strokeStyle = 'rgba(255,255,255,.55)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 1.04, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(232,121,43,.35)';
+    ctx.beginPath(); ctx.arc(cx, cy, R * 1.16 + Math.sin(t * .05) * 3, 0, Math.PI * 2); ctx.stroke();
+    t++;
+    if (visible && !reduce) requestAnimationFrame(drawOrb);
+  }
+  if (reduce) { visible = true; drawOrb(); }
+
+  $('#yr').textContent = new Date().getFullYear();
+  setLang(lang);
+})();
+</script>
+</body>
+</html>

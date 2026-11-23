@@ -1,0 +1,41 @@
+# Render blueprint for the DAICO Telegram assistant (free plan, webhook mode).
+# The free plan sleeps after ~15 idle minutes; a Telegram message wakes it, so the first
+# reply after a pause takes about 30-60 seconds. State and chat history live in Supabase.
+services:
+  - type: web
+    name: daico-telegram-agent
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --omit=dev || npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: false
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # From @BotFather. Secret: set it in the dashboard, never in this file.
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      # Shown on the website if Telegram cannot be reached at startup.
+      - key: TELEGRAM_BOT_USERNAME
+        value: DAICOTelegeramBot
+      # The same DevAI model gateway as the Zaizoom assistant.
+      - key: LLM_APIKEY
+        sync: false
+      - key: LLM_BASEURL
+        sync: false
+      - key: LLM_MODEL
+        value: DeepSeek-V4.1-Flash
+      # Staff sign in to /dashboard with this token.
+      - key: API_TOKEN
+        generateValue: true
+      # Supabase keeps the state and chat history (the free plan has no disk).
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: STORE_SECRET
+        generateValue: true
+      - key: STORE_PREFIX
+        value: daicotg

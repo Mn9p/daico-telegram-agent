@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# --- NEVER COMMIT: secrets ---
+api-token.txt
+credentials.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- NEVER COMMIT: student data (local cache; Supabase holds the real copy) ---
+data/
+sessions.json
+*.log
+*.ogg
+
+# OS
+Thumbs.db
+.DS_Store
