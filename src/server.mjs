@@ -925,8 +925,8 @@ function requireToken(req, res) {
 
 // ---- Phone sign-in (Authentica one-time codes) ----
 // Staff sign in with their phone number: Authentica sends a code by SMS or WhatsApp,
-// and a correct code opens a 12-hour session. Only numbers in DASHBOARD_PHONES (or,
-// when that is empty, nobody: then staff use the API token) can sign in.
+// and a correct code opens a session (DASHBOARD_SESSION_HOURS, default 12) that survives
+// restarts. Only numbers in DASHBOARD_PHONES can sign in; the API token always works too.
 const AUTH_ALLOW = parseAllowlist(process.env.DASHBOARD_PHONES || '');
 const authentica = authenticaClient({
   apiKey: process.env.AUTHENTICA_API_KEY || '',
@@ -935,7 +935,7 @@ const authentica = authenticaClient({
   templateId: process.env.AUTHENTICA_TEMPLATE_ID || '',
 });
 const SESSION_TTL_MS = Number(process.env.DASHBOARD_SESSION_HOURS || 12) * 3600 * 1000;
-const staffSessions = sessionStore(path.join(DATA_DIR, 'sessions.json'), SESSION_TTL_MS);
+const staffSessions = sessionStore(path.join(DATA_DIR, 'sessions.json'), SESSION_TTL_MS, { onSave: (all) => kv?.saveSoon('sessions', all) });
 const otpSendByPhone = new Map();
 const otpSendByIp = new Map();
 const otpVerifyByPhone = new Map();
@@ -1599,10 +1599,12 @@ async function loadSaved() {
     return;
   }
   console.error('[store] State and chat history are saved in', kv.describe(), 'encrypted.');
-  const [state, inbox] = await Promise.all([
+  const [state, inbox, sessions] = await Promise.all([
     kv.load('state').catch((e) => { console.error('[store] could not load the state:', e?.message); return null; }),
     kv.load('inbox').catch((e) => { console.error('[store] could not load the chat history:', e?.message); return null; }),
+    kv.load('sessions').catch(() => null),
   ]);
+  staffSessions.load(sessions); // staff stay signed in across restarts
   if (state) { try { writeFileSync(STATE_FILE, JSON.stringify(state)); } catch {} }
   loadInbox(inbox || undefined);
 }

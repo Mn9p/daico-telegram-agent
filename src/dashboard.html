@@ -441,6 +441,7 @@
         </div>
         <button class="btn primary block" type="submit" id="sendBtn">Send code</button>
         <div id="phoneError" class="error" role="alert"></div>
+        <p style="margin:14px 0 0;text-align:center"><button type="button" class="linkish" id="useToken">Use the access token instead</button></p>
       </form>
 
       <!-- step 2: code -->
@@ -471,6 +472,7 @@
         <input id="gateInput" class="input" type="password" autocomplete="off" aria-label="API token" placeholder="API token">
         <button class="btn primary block" type="submit">Open console</button>
         <div id="gateError" class="error" role="alert"></div>
+        <p id="usePhoneLine" style="margin:14px 0 0;text-align:center" hidden><button type="button" class="linkish" id="usePhone">Sign in with your phone instead</button></p>
       </form>
     </div>
   </section>
@@ -790,6 +792,8 @@
   }
 
   $('changeNumber').addEventListener('click', () => gateStep('phone'));
+  $('useToken').addEventListener('click', () => { gateStep('token'); $('usePhoneLine').hidden = !authCfg.phoneLogin; });
+  $('usePhone').addEventListener('click', () => gateStep('phone'));
 
   async function sendCode() {
     const btn = $('sendBtn');

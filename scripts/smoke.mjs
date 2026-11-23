@@ -2,6 +2,7 @@
 // :7632, then one webhook message in. Run with: node scripts/smoke.mjs
 import http from 'node:http';
 import { spawn } from 'node:child_process';
+import { rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { webhookSecretFrom } from '../src/telegram.mjs';
 
@@ -22,6 +23,7 @@ const fake = http.createServer((req, res) => {
 }).listen(7631);
 
 const env = { ...process.env, PORT: '7632', HOST: '127.0.0.1', TELEGRAM_BOT_TOKEN: '123:TEST', TELEGRAM_API_BASE: 'http://127.0.0.1:7631', PUBLIC_URL: 'https://daico.example', API_TOKEN: 'tok', DATA_DIR: '/tmp/daico-smoke', LLM_APIKEY: '', LLM_BASEURL: '' };
+rmSync(env.DATA_DIR, { recursive: true, force: true }); // start clean: saved history from an earlier run changes the answers
 const bot = spawn(process.execPath, ['src/server.mjs'], { env, stdio: ['ignore', 'pipe', 'pipe'] });
 let log = '';
 bot.stdout.on('data', (d) => (log += d));

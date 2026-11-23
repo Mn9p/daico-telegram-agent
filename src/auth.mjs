@@ -101,7 +101,9 @@ export function authenticaClient({ apiKey, baseUrl = 'https://api.authentica.sa/
 
 const hash = (t) => createHash('sha256').update(String(t)).digest('hex');
 
-export function sessionStore(file, ttlMs) {
+// onSave(sessions) runs after every change, so the caller can keep a copy elsewhere
+// (Supabase on hosts whose disk is wiped on restart). Only token hashes are stored.
+export function sessionStore(file, ttlMs, { onSave } = {}) {
   let sessions = {};
   try { sessions = JSON.parse(readFileSync(file, 'utf8')) || {}; } catch {}
   const save = () => {
@@ -113,6 +115,7 @@ export function sessionStore(file, ttlMs) {
     } catch (e) {
       console.error('[auth] could not save sessions:', e?.message);
     }
+    try { onSave?.({ ...sessions }); } catch {}
   };
   return {
     create(phone) {
@@ -130,6 +133,11 @@ export function sessionStore(file, ttlMs) {
     },
     revoke(token) {
       if (sessions[hash(token)]) { delete sessions[hash(token)]; save(); }
+    },
+    // Bring back saved sessions (after a restart); expired ones are dropped.
+    load(saved) {
+      const now = Date.now();
+      for (const [k, v] of Object.entries(saved || {})) if (v && Number(v.exp) > now && !sessions[k]) sessions[k] = v;
     },
   };
 }

@@ -43,7 +43,7 @@ Telegram ──webhook──▶ /telegram/webhook ──▶ reply pipeline ─�
 2. **Supabase:** run `scripts/supabase-setup.sql` once (skip if the Zaizoom bot already uses the same project).
 3. **Render:** New → Web Service from this repo (or the `render.yaml` blueprint), plan Free. Set the environment from `.env.example`: `TELEGRAM_BOT_TOKEN`, `LLM_APIKEY`, `LLM_BASEURL`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `STORE_SECRET` (32+ random characters, never change it later), `API_TOKEN`.
 4. Deploy. On start the server registers the webhook with Telegram and sets the bot's description and `/start` command. Check `/healthz`: `"telegram": {"state": "open"}`.
-5. Open `/dashboard` and sign in with `API_TOKEN`.
+5. Open `/dashboard` and sign in. With `AUTHENTICA_API_KEY` and `DASHBOARD_PHONES` set, staff sign in with their phone number and a one-time code (Authentica); the session lasts `DASHBOARD_SESSION_HOURS` (12) and survives restarts. `API_TOKEN` always works as a fallback.
 
 ## Tests
 

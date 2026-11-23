@@ -30,6 +30,14 @@ services:
       # Staff sign in to /dashboard with this token.
       - key: API_TOKEN
         generateValue: true
+      # Dashboard sign-in by phone: Authentica sends a one-time code to numbers in
+      # DASHBOARD_PHONES (comma-separated, e.g. 966500000000,966511111111).
+      - key: AUTHENTICA_API_KEY
+        sync: false
+      - key: DASHBOARD_PHONES
+        sync: false
+      - key: AUTHENTICA_METHOD
+        value: sms
       # Supabase keeps the state and chat history (the free plan has no disk).
       - key: SUPABASE_URL
         sync: false

@@ -63,3 +63,22 @@ test('sessionStore issues, finds, expires and revokes tokens; disk holds only ha
   const short = sessionStore(path.join(dir, 's2.json'), -1);
   assert.equal(short.get(short.create('966551234567')), null, 'expired tokens are refused');
 });
+
+test('sessions: copied out on every change and restored after a restart', async () => {
+  const { sessionStore } = await import('../src/auth.mjs');
+  const { mkdtempSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const dir = mkdtempSync(tmpdir() + '/sess-');
+  let copy = null;
+  const a = sessionStore(dir + '/a.json', 60_000, { onSave: (all) => { copy = all; } });
+  const token = a.create('966500000001');
+  assert.ok(copy && Object.keys(copy).length === 1);
+  assert.ok(!JSON.stringify(copy).includes(token), 'only the hash of the token is kept');
+  // A fresh process with an empty disk gets the saved copy back.
+  const b = sessionStore(dir + '/b.json', 60_000);
+  assert.equal(b.get(token), null);
+  b.load(copy);
+  assert.equal(b.get(token).phone, '966500000001');
+  b.load({ old: { phone: 'x', exp: Date.now() - 1 } });
+  assert.equal(Object.keys(copy).length, 1);
+});
