@@ -142,19 +142,19 @@
   }
   .phone::before { content: ""; position: absolute; top: 22px; left: 50%; transform: translateX(-50%); width: 96px; height: 28px; border-radius: 20px; background: #000; z-index: 3; }
   .screen { position: relative; height: 100%; border-radius: 42px; overflow: hidden; background: #0B141A; display: flex; flex-direction: column; }
-  .wa-head { display: flex; align-items: center; gap: 10px; padding: 56px 16px 12px; background: #1F2C34; direction: ltr; }
+  .wa-head { display: flex; align-items: center; gap: 10px; padding: 56px 16px 12px; background: #17212B; direction: ltr; }
   .wa-head img { width: 34px; height: 34px; border-radius: 50%; background: var(--navy); padding: 6px; object-fit: contain; }
   .wa-head .t { font-weight: 600; font-size: 14px; line-height: 1.2; text-align: start; }
-  .wa-head .s { font-size: 11.5px; color: #8696A0; }
-  .wa-head .s.typing { color: #25D366; }
+  .wa-head .s { font-size: 11.5px; color: #708499; }
+  .wa-head .s.typing { color: #64B5EF; }
   .wa-body {
     flex: 1; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; justify-content: flex-end;
-    background: radial-gradient(circle at 20% 10%, rgba(255,255,255,.03), transparent 40%), #0B141A;
+    background: radial-gradient(circle at 20% 10%, rgba(82,136,193,.10), transparent 45%), #0E1621;
     direction: rtl; font-family: "Noto Sans Arabic", var(--font);
   }
   .b { max-width: 84%; padding: 7px 10px 6px; border-radius: 10px; font-size: 12.8px; line-height: 1.6; white-space: pre-line; text-align: start; animation: pop .45s var(--ease) both; }
-  .b.u { align-self: flex-start; background: #005C4B; border-start-start-radius: 2px; }
-  .b.a { align-self: flex-end; background: #1F2C34; border-start-end-radius: 2px; }
+  .b.u { align-self: flex-start; background: #2B5278; border-start-start-radius: 2px; }
+  .b.a { align-self: flex-end; background: #182533; border-start-end-radius: 2px; }
   .b .m { display: block; text-align: end; font-size: 10px; color: rgba(255,255,255,.5); margin-top: 2px; direction: ltr; }
   .b.loc { padding: 4px; width: 78%; }
   .b.loc .map { height: 86px; border-radius: 8px; position: relative; overflow: hidden; background:
@@ -164,14 +164,14 @@
   .b.loc .map::before { content: ""; position: absolute; left: 0; right: 0; top: 46%; height: 9px; background: rgba(255,255,255,.12); transform: rotate(-12deg); }
   .b.loc .pin { position: absolute; left: 50%; top: 44%; width: 16px; height: 16px; border-radius: 50% 50% 50% 0; background: #F15C4F; transform: translate(-50%, -50%) rotate(-45deg); box-shadow: 0 0 0 6px rgba(241,92,79,.25); }
   .b.loc .cap { padding: 6px 6px 2px; font-size: 12px; }
-  .dots { align-self: flex-end; background: #1F2C34; border-radius: 10px; padding: 10px 12px; display: flex; gap: 4px; animation: pop .3s var(--ease) both; }
-  .dots i { width: 6px; height: 6px; border-radius: 50%; background: #8696A0; animation: blink 1.2s infinite; }
+  .dots { align-self: flex-end; background: #182533; border-radius: 10px; padding: 10px 12px; display: flex; gap: 4px; animation: pop .3s var(--ease) both; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: #708499; animation: blink 1.2s infinite; }
   .dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
   @keyframes blink { 0%, 60%, 100% { opacity: .3; transform: none; } 30% { opacity: 1; transform: translateY(-2px); } }
   @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
-  .wa-input { display: flex; gap: 8px; align-items: center; padding: 10px 10px 18px; background: #0B141A; direction: ltr; }
-  .wa-input span { flex: 1; height: 36px; border-radius: 18px; background: #1F2C34; color: #8696A0; font-size: 12.5px; display: flex; align-items: center; padding: 0 14px; }
-  .wa-input i { width: 36px; height: 36px; border-radius: 50%; background: #00A884; display: grid; place-items: center; }
+  .wa-input { display: flex; gap: 8px; align-items: center; padding: 10px 10px 18px; background: #17212B; direction: ltr; }
+  .wa-input span { flex: 1; height: 36px; border-radius: 18px; background: #0E1621; color: #708499; font-size: 12.5px; display: flex; align-items: center; padding: 0 14px; }
+  .wa-input i { width: 36px; height: 36px; border-radius: 50%; background: #5288C1; display: grid; place-items: center; }
   .wa-input i svg { width: 16px; height: 16px; }
 
   .float-chip {
@@ -482,7 +482,7 @@
       <p class="lede rise" style="animation-delay:.9s" data-i18n="hero.lede">The Center of Excellence in Data and AI runs free programs with SDAIA Academy certificates. Ask our AI assistant on Telegram about tracks, courses, location and joining, in Arabic or English, any time.</p>
       <div class="cta rise" style="animation-delay:1.05s">
         <a class="btn orange" href="{{TG_LINK}}" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.6 13.4"/><path d="M21.5 2.5 14.6 21.4l-4-8-8-4z"/></svg>
           <span data-i18n="hero.cta1">Ask the assistant</span>
         </a>
         <a class="btn" href="#programs"><span data-i18n="hero.cta2">Explore programs</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -501,10 +501,10 @@
         <div class="screen">
           <div class="wa-head">
             <img src="/brand/daico_mark.png" alt="">
-            <div><div class="t">DAICO</div><div class="s" id="waStatus">online</div></div>
+            <div><div class="t">DAICO Assistant</div><div class="s" id="waStatus">bot</div></div>
           </div>
           <div class="wa-body" id="waBody"></div>
-          <div class="wa-input"><span>Message</span><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12z"/></svg></i></div>
+          <div class="wa-input"><span>Write a message…</span><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12z"/></svg></i></div>
         </div>
       </div>
     </div>
@@ -605,7 +605,7 @@
         </div>
         <div class="step" data-cap="cap.3">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20h5v-2a4 4 0 0 0-3-3.9M9 20H2v-2a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v2zM12 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/></svg></span>
-          <div><h3 data-i18n="st.3t">Join the right community</h3><p data-i18n="st.3p">It asks one thing, student or female student, then sends the matching WhatsApp group where every announcement lands.</p></div>
+          <div><h3 data-i18n="st.3t">Join the right community</h3><p data-i18n="st.3p">It asks one thing, student or female student, then sends the link to the matching community group where every announcement lands.</p></div>
         </div>
         <div class="step" data-cap="cap.4">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-7-6.2-7-12a7 7 0 1 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
@@ -738,7 +738,7 @@
         <details data-reveal><summary data-i18n="f.q1">Are the programs free?</summary><div class="a" data-i18n="f.a1">Yes. All DAICO programs are free.</div></details>
         <details data-reveal><summary data-i18n="f.q2">Who can join?</summary><div class="a" data-i18n="f.a2">Every student, male or female, from any university and any college. Only the credit course registers through the King Saud University system.</div></details>
         <details data-reveal><summary data-i18n="f.q3">Will I get a certificate?</summary><div class="a" data-i18n="f.a3">Yes. Tracks and courses come with a certificate from SDAIA Academy.</div></details>
-        <details data-reveal><summary data-i18n="f.q4">When do applications open?</summary><div class="a" data-i18n="f.a4">At the start of each semester. They are announced in the WhatsApp groups and by university email first. The current cohort is full.</div></details>
+        <details data-reveal><summary data-i18n="f.q4">When do applications open?</summary><div class="a" data-i18n="f.a4">At the start of each semester. They are announced in the DAICO community groups and by university email first. The current cohort is full.</div></details>
         <details data-reveal><summary data-i18n="f.q5">How do I register for the AI software engineering course?</summary><div class="a" data-i18n="f.a5">Through the university registration system during the registration period.</div></details>
         <details data-reveal><summary data-i18n="f.q6">I have a question the site doesn't answer.</summary><div class="a"><span data-i18n="f.a6">Ask the assistant on Telegram, or email</span> <a href="mailto:info@daicocenter.com">info@daicocenter.com</a>.</div></details>
       </div>
@@ -808,7 +808,7 @@
     'f.q1': 'هل البرامج مجانية؟', 'f.a1': 'نعم، كل برامج دايكو مجانية.',
     'f.q2': 'مين يقدر ينضم؟', 'f.a2': 'كل الطلاب والطالبات من أي جامعة ومن أي كلية. المقرر الجامعي فقط يُسجَّل عن طريق نظام جامعة الملك سعود.',
     'f.q3': 'فيه شهادة؟', 'f.a3': 'نعم، المسارات والدورات بشهادة من أكاديمية سدايا.',
-    'f.q4': 'متى يفتح التقديم؟', 'f.a4': 'مع بداية كل فصل دراسي، ويُعلن أول في قروبات واتساب وعلى البريد الجامعي. الدفعة الحالية مكتملة.',
+    'f.q4': 'متى يفتح التقديم؟', 'f.a4': 'مع بداية كل فصل دراسي، ويُعلن أول في مجموعات مجتمع دايكو وعلى البريد الجامعي. الدفعة الحالية مكتملة.',
     'f.q5': 'كيف أسجل في مقرر هندسة البرمجيات بالذكاء الاصطناعي؟', 'f.a5': 'عن طريق نظام الجامعة في فترة التسجيل.',
     'f.q6': 'عندي سؤال ما لقيت جوابه هنا.', 'f.a6': 'اسأل المساعد على تيليجرام، أو راسلنا على',
     'ft.p': 'مركز التميز في البيانات والذكاء الاصطناعي بجامعة الملك سعود، بالشراكة مع سدايا.', 'ft.c1': 'المركز', 'ft.c2': 'المجتمع', 'ft.c3': 'التواصل', 'ft.bld': 'مبنى ٣١، كلية الحاسب', 'ft.staff': 'لوحة الفريق', 'ft.ksu': 'جامعة الملك سعود',
@@ -947,7 +947,7 @@
           body.append(d);
           await sleep(step.wait);
           d.remove();
-          status.textContent = 'online'; status.classList.remove('typing');
+          status.textContent = 'bot'; status.classList.remove('typing');
         } else {
           await sleep(step.wait);
         }
