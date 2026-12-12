@@ -20,7 +20,7 @@ services:
       # Shown on the website if Telegram cannot be reached at startup.
       - key: TELEGRAM_BOT_USERNAME
         value: DAICOTelegramBot
-      # The same DevAI model gateway as the Zaizoom assistant.
+      # DevAI model gateway (OpenAI-compatible): chat completions and speech-to-text.
       - key: LLM_APIKEY
         sync: false
       - key: LLM_BASEURL

@@ -1,7 +1,7 @@
 -- Run once in Supabase: Dashboard -> SQL Editor -> New query -> paste -> Run.
--- One small table holds the bot's state and chat history (the Zaizoom WhatsApp bot can share it:
--- each bot uses its own key prefix). Every value is encrypted by the bot (STORE_SECRET).
--- If you already ran this for the Zaizoom bot, there is nothing to do.
+-- One small table holds the bot's state and chat history (several bots can share it:
+-- each uses its own key prefix). Every value is encrypted by the bot (STORE_SECRET).
+-- If the table already exists, there is nothing to do.
 
 create table if not exists public.daico_store (
   key        text primary key,
