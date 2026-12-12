@@ -26,6 +26,12 @@ It answers students in Saudi Arabic or English, 24/7, using only DAICO's own fac
   <img src="docs/media/website.jpg" alt="The DAICO assistant website" width="520">
 </p>
 
+## Showcase
+
+| Poster (A3, Arabic + English) | Promo video (2 min) |
+|---|---|
+| <a href="docs/media/poster-A3.pdf"><img src="docs/media/poster.jpg" alt="DAICO Telegram Assistant poster" width="360"></a> | [▶ Watch the promo video](docs/media/promo-video.mp4) · [English captions](docs/media/promo-captions-en.srt) · [Arabic voiceover script](docs/media/voiceover-script.md) |
+
 ## The problem · المشكلة
 
 Students ask DAICO the same questions every day: *What programs do you have? Are they free? Where are you? How do I join?* The answers are spread across posts, groups and word of mouth, and the team answers each one by hand.
@@ -124,6 +130,7 @@ scripts/
   smoke.mjs             end-to-end test against a fake Telegram API
   supabase-setup.sql    the one table the store needs
 docs/                   architecture, prompts, teaching and evaluation, deployment
+  media/                screenshots, poster, promo video
 ```
 
 ## Run it

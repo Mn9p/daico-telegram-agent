@@ -1,0 +1,75 @@
+1
+00:00:00,400 --> 00:00:04,600
+Every day, DAICO gets the same questions…
+
+2
+00:00:04,600 --> 00:00:09,600
+What programs do you have? Are they free? Where are you? How do I join?
+
+3
+00:00:10,300 --> 00:00:17,000
+DAICO, the Center of Excellence in Data and AI at King Saud University with SDAIA, offers free programs to students from every university.
+
+4
+00:00:17,000 --> 00:00:23,700
+But the information is scattered, and the team answers every message by hand.
+
+5
+00:00:24,300 --> 00:00:29,200
+So I built the DAICO assistant on Telegram:
+
+6
+00:00:29,200 --> 00:00:34,700
+a smart assistant that answers students in seconds, around the clock.
+
+7
+00:00:35,300 --> 00:00:43,000
+Ask about the programs, and it gives you the full answer, in your own dialect:
+
+8
+00:00:43,000 --> 00:00:50,700
+the SDAIA Academy tracks, the AI software engineering course, graduation-project support. All free.
+
+9
+00:00:51,300 --> 00:01:01,700
+Ask “Where are you?” and it sends the location on the map: Building 31, College of Computer and Information Sciences.
+
+10
+00:01:02,300 --> 00:01:08,300
+Don’t feel like typing? Send a voice note: it understands it and replies.
+
+11
+00:01:08,300 --> 00:01:14,700
+Write in English, and it answers in English.
+
+12
+00:01:15,300 --> 00:01:21,000
+Have a complaint or a personal case? It doesn’t guess.
+
+13
+00:01:21,000 --> 00:01:26,700
+It hands the chat to the DAICO team’s dashboard and stops replying.
+
+14
+00:01:27,300 --> 00:01:31,500
+Most important: it never invents information.
+
+15
+00:01:31,500 --> 00:01:37,300
+Every answer is checked against DAICO’s knowledge base. Unknown links or dates are removed before sending.
+
+16
+00:01:37,300 --> 00:01:42,700
+I tested it with 54 real questions, graded by a second AI.
+
+17
+00:01:43,300 --> 00:01:50,700
+And it has a bilingual website, where every button opens the assistant.
+
+18
+00:01:51,300 --> 00:01:56,500
+The DAICO assistant: every question, answered in seconds.
+
+19
+00:01:56,500 --> 00:02:02,200
+Scan the code and try it now on Telegram.
