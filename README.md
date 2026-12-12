@@ -28,7 +28,7 @@ It answers students in Saudi Arabic or English, 24/7, using only DAICO's own fac
 
 ## Showcase
 
-| Poster (A3, Arabic + English) | Promo video (2 min) |
+| Poster (A3, Arabic + English) | Promo video (2 min, Arabic voiceover) |
 |---|---|
 | <a href="docs/media/poster-A3.pdf"><img src="docs/media/poster.jpg" alt="DAICO Telegram Assistant poster" width="360"></a> | [▶ Watch the promo video](docs/media/promo-video.mp4) · [English captions](docs/media/promo-captions-en.srt) · [Arabic voiceover script](docs/media/voiceover-script.md) |
 

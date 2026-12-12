@@ -7,11 +7,11 @@ Every day, DAICO gets the same questions…
 What programs do you have? Are they free? Where are you? How do I join?
 
 3
-00:00:10,300 --> 00:00:17,000
+00:00:10,300 --> 00:00:19,400
 DAICO, the Center of Excellence in Data and AI at King Saud University with SDAIA, offers free programs to students from every university.
 
 4
-00:00:17,000 --> 00:00:23,700
+00:00:19,400 --> 00:00:23,700
 But the information is scattered, and the team answers every message by hand.
 
 5
@@ -23,11 +23,11 @@ So I built the DAICO assistant on Telegram:
 a smart assistant that answers students in seconds, around the clock.
 
 7
-00:00:35,300 --> 00:00:43,000
+00:00:35,300 --> 00:00:39,700
 Ask about the programs, and it gives you the full answer, in your own dialect:
 
 8
-00:00:43,000 --> 00:00:50,700
+00:00:39,700 --> 00:00:50,700
 the SDAIA Academy tracks, the AI software engineering course, graduation-project support. All free.
 
 9
